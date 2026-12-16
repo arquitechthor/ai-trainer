@@ -169,5 +169,72 @@
     "correctas": [1],
     "explicacion": "Los ejemplos en el prompt (aprendizaje dentro del contexto) se pagan como tokens de entrada en cada petición, lo que con millones de peticiones suma mucho. El fine-tuning paga entrenamiento y alojamiento del modelo propio, pero permite prompts más cortos. Cuál compensa depende del volumen; ninguno es gratis.",
     "fuentes": ["https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"]
+  },
+  {
+    "id": "fine-tuning-011",
+    "tipo": "ordenar",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Aplicaciones de los modelos fundacionales",
+    "enunciado": "Ordena las fases del RLHF clásico.",
+    "opciones": [
+      "Ajustar el modelo por refuerzo para que suba la puntuación del modelo de recompensa.",
+      "Partir de un modelo ajustado con ejemplos de instrucción y respuesta.",
+      "Entrenar un modelo de recompensa con las comparaciones que hacen personas."
+    ],
+    "correctas": [1, 2, 0],
+    "explicacion": "Primero un modelo que ya sigue instrucciones; después personas comparan sus respuestas y con eso se entrena un modelo de recompensa; por último el aprendizaje por refuerzo optimiza el modelo contra esa recompensa.",
+    "fuentes": ["https://huggingface.co/blog/rlhf", "https://arxiv.org/abs/2203.02155"]
+  },
+  {
+    "id": "fine-tuning-012",
+    "tipo": "unica",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Aplicaciones de los modelos fundacionales",
+    "enunciado": "En el RLHF, ¿qué se pide a las personas que participan?",
+    "opciones": [
+      "Que escriban desde cero la respuesta ideal a cada pregunta posible.",
+      "Que etiqueten cada token del texto de preentrenamiento.",
+      "Que comparen varias respuestas del modelo y digan cuál prefieren.",
+      "Que ajusten a mano los pesos del modelo que no funcionan bien."
+    ],
+    "correctas": [2],
+    "explicacion": "Comparar es mucho más fácil que redactar la respuesta perfecta, y sirve para cualidades difíciles de definir (utilidad, tono, seguridad). Esas preferencias entrenan el modelo de recompensa.",
+    "fuentes": ["https://huggingface.co/blog/rlhf"]
+  },
+  {
+    "id": "fine-tuning-013",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Aplicaciones de los modelos fundacionales",
+    "enunciado": "¿Qué diferencia a DPO del RLHF clásico?",
+    "opciones": [
+      "Prescinde de las preferencias humanas y usa solo texto sin etiquetar del dominio.",
+      "Ajusta el modelo con las comparaciones, sin modelo de recompensa ni refuerzo.",
+      "Entrena el modelo desde cero en lugar de partir de un modelo ya preentrenado.",
+      "Solo cambia el prompt de sistema y deja los pesos del modelo sin modificar."
+    ],
+    "correctas": [1],
+    "explicacion": "DPO usa los mismos datos de preferencias, pero se salta el modelo de recompensa y el refuerzo: optimiza el modelo directamente con ellos. Es más sencillo y estable.",
+    "fuentes": ["https://arxiv.org/abs/2305.18290"]
+  },
+  {
+    "id": "fine-tuning-014",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Aplicaciones de los modelos fundacionales",
+    "enunciado": "En el RLHF, ¿por qué se penaliza que el modelo se aleje demasiado del modelo de partida?",
+    "opciones": [
+      "Para que el entrenamiento termine antes y gaste menos horas de GPU.",
+      "Para que el modelo conserve exactamente las mismas respuestas que antes.",
+      "Para que las personas no tengan que comparar más de dos respuestas.",
+      "Para que no engañe al modelo de recompensa con respuestas raras."
+    ],
+    "correctas": [3],
+    "explicacion": "El modelo de recompensa es una aproximación imperfecta del juicio humano. Sin freno, el modelo encuentra respuestas extrañas que ese puntuador valora alto (reward hacking); la penalización lo mantiene cerca del comportamiento razonable de partida.",
+    "fuentes": ["https://huggingface.co/blog/rlhf"]
   }
 ]

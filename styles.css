@@ -845,6 +845,8 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .service-card h3 { font-size: 16px; margin: 0; color: var(--text); }
 .service-card .service-cat { font-size: 13px; color: var(--text-muted); margin: 0; }
 .service-card .service-resumen { font-size: 13.5px; margin: 0; }
+.service-card .service-indice { font-size: 13px; margin: 0; color: var(--text-muted); }
+.service-card .service-indice span { font-weight: 600; color: var(--text); }
 .service-card-clave, .service-card-clave:hover {
   border-color: transparent;
   background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--gradient-brand) border-box;
@@ -876,3 +878,6 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .practica-resumen { margin-bottom: 20px; }
 .practica-dominios { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
 .practica-dominios li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--border); }
+
+/* Botón que despliega la sección Certificaciones de la portada (como en AWS Trainer) */
+.cert-desplegar { margin-top: 16px; }

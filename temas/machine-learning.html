@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Machine Learning — AI Trainer</title>
-<meta name="description" content="Qué es el machine learning: modelos que aprenden de datos, tipos de aprendizaje, entrenamiento frente a inferencia y sobreajuste.">
+<meta name="description" content="Qué es el machine learning: aprendizaje supervisado, no supervisado y por refuerzo, clustering, regresión, sesgo y varianza, y el pipeline y ciclo de vida de un modelo.">
 <link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/machine-learning.html">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=a10fbbff">
+<link rel="stylesheet" href="../styles.css?v=3dd5ac2a">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -93,6 +93,79 @@
           </tbody>
         </table>
       </div>
+      <p>La pregunta que decide el tipo es <strong>qué información trae cada ejemplo</strong>: la respuesta correcta, nada
+        más que los datos, o solo una señal de si una acción salió bien o mal.</p>
+
+      <h3 id="supervisado">Aprendizaje supervisado</h3>
+      <p>Cada ejemplo llega con su <strong>etiqueta</strong>, la respuesta que el modelo tendría que dar: el correo con su
+        «spam / no spam», la casa con su precio de venta. El entrenamiento compara lo que predice el modelo con esa etiqueta
+        y corrige los parámetros para acercarse. Es como estudiar con un libro de ejercicios resueltos.</p>
+      <ul>
+        <li><strong>Sirve para:</strong> clasificación y <a href="#regresion">regresión</a>, los dos problemas más
+          habituales en empresa (fraude, abandono de clientes, previsión de ventas, diagnóstico por imagen).</li>
+        <li><strong>Su coste:</strong> las etiquetas. Alguien tiene que ponerlas, a veces un experto (un radiólogo), y si
+          están mal el modelo aprende el error. Por eso existen servicios y equipos dedicados solo a etiquetar datos.</li>
+        <li><strong>Algoritmos típicos:</strong> regresión lineal y logística, árboles de decisión y sus combinaciones
+          (bosques aleatorios, <em>gradient boosting</em>) y redes neuronales.</li>
+      </ul>
+
+      <h3 id="no-supervisado">Aprendizaje no supervisado</h3>
+      <p>Los ejemplos llegan <strong>sin etiqueta</strong>: nadie dice cuál es la respuesta, porque a menudo ni siquiera hay
+        una pregunta cerrada. El algoritmo busca por su cuenta la estructura que hay en los datos. Sus tres usos clásicos:</p>
+      <ul>
+        <li><strong>Agrupar</strong> (<a href="#clustering">clustering</a>): juntar los ejemplos parecidos entre sí.</li>
+        <li><strong>Detectar anomalías:</strong> aprender cómo son los datos normales y avisar de lo que se sale de ahí (una
+          compra rarísima para ese cliente, una lectura extraña de un sensor).</li>
+        <li><strong>Reducir dimensiones:</strong> resumir muchas columnas en unas pocas que conservan casi toda la
+          información, para visualizar los datos o para que otro modelo trabaje más rápido. La técnica clásica es PCA.</li>
+      </ul>
+      <p>El resultado no se puede comparar con una respuesta correcta, así que interpretarlo (¿qué significa este grupo?,
+        ¿esta anomalía es un problema?) sigue siendo trabajo de una persona que conoce el negocio.</p>
+
+      <h3 id="refuerzo">Aprendizaje por refuerzo</h3>
+      <p>No hay ejemplos resueltos: un <strong>agente</strong> actúa en un <strong>entorno</strong>, observa en qué
+        <strong>estado</strong> queda y recibe una <strong>recompensa</strong> (positiva o negativa). Repitiendo el ciclo
+        miles de veces aprende una <strong>política</strong>: qué acción elegir en cada estado para sumar la mayor recompensa
+        posible a largo plazo, no solo en el paso siguiente.</p>
+      <ul>
+        <li><strong>Explorar o explotar:</strong> el agente tiene que equilibrar probar acciones nuevas (por si son mejores)
+          y repetir las que ya sabe que funcionan.</li>
+        <li><strong>Recompensa retrasada:</strong> en ajedrez, la recompensa llega al final de la partida, y el agente tiene
+          que deducir qué jugadas de las cuarenta anteriores la ganaron.</li>
+        <li><strong>Dónde se usa:</strong> juegos, robótica, control de sistemas (climatización de un centro de datos,
+          semáforos) y, sobre todo hoy, el <strong>RLHF</strong>, que ajusta los LLM con preferencias humanas (se explica en
+          <a href="fine-tuning.html#rlhf">fine-tuning</a>).</li>
+        <li><strong>Su riesgo:</strong> el agente optimiza exactamente la recompensa que se le da, no la intención de quien
+          la diseñó. Una recompensa mal pensada produce trampas ingeniosas (<em>reward hacking</em>).</li>
+      </ul>
+
+      <h2 id="clustering">Clustering: agrupar sin etiquetas</h2>
+      <p>El <strong>clustering</strong> (agrupamiento) reparte los ejemplos en grupos de forma que los de un mismo grupo se
+        parezcan mucho entre sí y poco a los de otros grupos. «Parecerse» se mide con una distancia entre sus
+        características: dos clientes con edad, gasto y frecuencia de compra similares están cerca.</p>
+      <p>El algoritmo más conocido es <strong>K-means</strong>:</p>
+      <ol>
+        <li>Se elige cuántos grupos se quieren (la <em>k</em>) y se colocan <em>k</em> centros al azar.</li>
+        <li>Cada ejemplo se asigna al centro más cercano.</li>
+        <li>Cada centro se mueve al punto medio de los ejemplos que le han tocado.</li>
+        <li>Se repiten los pasos 2 y 3 hasta que los grupos dejan de cambiar.</li>
+      </ol>
+      <ul>
+        <li><strong>Elegir la <em>k</em>:</strong> el algoritmo no la decide. Se prueban varias y se mira cuándo añadir un
+          grupo más deja de mejorar mucho la compactación (el <strong>método del codo</strong>) o qué reparto tiene mejor
+          <strong>coeficiente de silueta</strong>, que puntúa de −1 a 1 si cada ejemplo está más cerca de su grupo que del
+          vecino. Y, sobre todo, se mira si los grupos tienen sentido para el negocio.</li>
+        <li><strong>Escalar las características:</strong> si una columna va de 0 a 100.000 (ingresos) y otra de 0 a 5 (hijos),
+          la distancia la decide casi solo la primera. Se normalizan antes.</li>
+        <li><strong>Otras opciones:</strong> el clustering jerárquico construye un árbol de grupos dentro de grupos sin fijar
+          la <em>k</em>; DBSCAN agrupa por densidad, encuentra grupos de forma irregular y deja los puntos aislados como
+          ruido.</li>
+        <li><strong>Usos:</strong> segmentar clientes para campañas, agrupar documentos o incidencias por tema, encontrar
+          productos que se compran juntos, preparar datos para etiquetarlos.</li>
+      </ul>
+      <p>No hay que confundirlo con la clasificación: clasificar es asignar una categoría <strong>conocida de
+        antemano</strong> y aprendida con ejemplos etiquetados (supervisado); agrupar es <strong>descubrir</strong> qué
+        grupos hay (no supervisado).</p>
 
       <h2 id="regresion">Regresión y clasificación</h2>
       <p>Los dos problemas supervisados más comunes se distinguen por <strong>qué predicen</strong>:</p>
@@ -146,14 +219,40 @@
         <figcaption>Las cuatro combinaciones como disparos a una diana: el sesgo aleja los tiros del centro y la varianza los dispersa.</figcaption>
       </figure>
 
-      <h2 id="ciclo">El ciclo de un proyecto de ML</h2>
+      <h2 id="ciclo">Pipeline y ciclo de vida de un modelo</h2>
+      <p>Un modelo no es un entregable que se termina: es un sistema que se entrena, se despliega, se vigila y se vuelve a
+        entrenar. La secuencia de pasos que va de los datos brutos al modelo en producción se llama <strong>pipeline de
+        ML</strong>, y cuando esos pasos se automatizan y se repiten se habla de <strong>ciclo de vida</strong>.</p>
       <ol>
-        <li>Definir el problema y la métrica de éxito (¿qué error es aceptable?).</li>
-        <li>Reunir y limpiar datos, y separarlos en entrenamiento, validación y prueba.</li>
-        <li>Entrenar varios modelos y compararlos con los datos de validación.</li>
-        <li>Medir el elegido una sola vez con los datos de prueba.</li>
-        <li>Desplegarlo, vigilar su rendimiento con datos reales y reentrenar cuando los datos cambian.</li>
+        <li><strong>Definir el problema:</strong> qué decisión de negocio va a apoyar el modelo, si el ML es la herramienta
+          adecuada (a veces bastan unas reglas) y qué métrica dirá que funciona, con el error aceptable.</li>
+        <li><strong>Recoger los datos:</strong> de dónde salen, si hay suficientes, si se pueden usar legalmente y, en el
+          caso supervisado, quién pone las etiquetas.</li>
+        <li><strong>Explorar y preparar:</strong> entender los datos (distribuciones, valores que faltan, clases
+          desequilibradas), limpiarlos y separarlos en <strong>entrenamiento, validación y prueba</strong> antes de tocar
+          nada más, para que no haya fuga de datos.</li>
+        <li><strong>Ingeniería de características:</strong> transformar los datos en entradas útiles: escalar números,
+          convertir categorías en números, crear columnas nuevas (los días desde la última compra). Para reutilizarlas igual
+          al entrenar y al predecir se guardan en un almacén de características (<em>feature store</em>).</li>
+        <li><strong>Entrenar y ajustar:</strong> probar varios algoritmos y combinaciones de hiperparámetros, comparando
+          cada intento con los datos de validación.</li>
+        <li><strong>Evaluar:</strong> medir el modelo elegido una sola vez con los datos de prueba y con las
+          <a href="model-evaluation-metrics.html">métricas</a> que encajan con el problema, y revisar sesgos y
+          explicabilidad.</li>
+        <li><strong>Desplegar:</strong> publicarlo para que responda en tiempo real (un servicio al que se llama) o por
+          lotes (predicciones de toda la cartera cada noche), a menudo primero con una parte del tráfico.</li>
+        <li><strong>Monitorizar y reentrenar:</strong> con el tiempo el mundo cambia y los datos reales se alejan de los de
+          entrenamiento (<strong>deriva de datos</strong>), o cambia la relación entre entradas y respuesta (<strong>deriva
+          del concepto</strong>: el fraude adopta formas nuevas). Se vigila la calidad y se reentrena con datos recientes,
+          lo que vuelve a empezar el ciclo.</li>
       </ol>
+      <p>La práctica de automatizar este ciclo con las costumbres del desarrollo de software (control de versiones de datos
+        y modelos, pruebas, despliegue continuo, monitorización) se llama <strong>MLOps</strong>. Su versión para
+        aplicaciones con LLM, donde rara vez se entrena el modelo propio y lo que se vigila son los prompts, los costes y la
+        calidad de las respuestas, es el bloque <a href="../index.html?bloque=llmops#catalogo">IA en producción</a>.</p>
+      <p>Cada versión de modelo debería poder rastrearse: con qué datos, qué código y qué hiperparámetros se entrenó y
+        qué resultados dio. Un <strong>registro de modelos</strong> guarda esa información y permite volver a la versión
+        anterior si la nueva falla.</p>
 
       <h2 id="errores">Errores frecuentes</h2>
       <ul>
@@ -185,6 +284,13 @@
           (Google ML Crash Course, consultadas el 03/11/2026).</li>
         <li><a href="https://www.ibm.com/think/topics/bias-variance-tradeoff" target="_blank" rel="noopener">What is bias-variance tradeoff?</a> (IBM, consultada el 03/11/2026).</li>
         <li><a href="https://www.ibm.com/think/topics/structured-vs-unstructured-data" target="_blank" rel="noopener">Structured vs. unstructured data</a> (IBM, consultada el 03/11/2026).</li>
+        <li><a href="https://www.ibm.com/think/topics/supervised-learning" target="_blank" rel="noopener">What is supervised learning?</a>,
+          <a href="https://www.ibm.com/think/topics/unsupervised-learning" target="_blank" rel="noopener">What is unsupervised learning?</a> y
+          <a href="https://www.ibm.com/think/topics/reinforcement-learning" target="_blank" rel="noopener">What is reinforcement learning?</a> (IBM, consultadas el 16/12/2026).</li>
+        <li><a href="https://developers.google.com/machine-learning/clustering" target="_blank" rel="noopener">Clustering</a> (Google for Developers) y
+          <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">Clustering</a> (documentación de scikit-learn), consultadas el 16/12/2026.</li>
+        <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html" target="_blank" rel="noopener">Machine learning lifecycle</a> (AWS Well-Architected, Machine Learning Lens) y
+          <a href="https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank" rel="noopener">MLOps: continuous delivery and automation pipelines in machine learning</a> (Google Cloud), consultadas el 16/12/2026.</li>
         <li><a href="https://developers.google.com/machine-learning/glossary" target="_blank" rel="noopener">Machine Learning Glossary</a> (Google for Developers: entradas <em>bias</em>, consultada el 03/11/2026).</li>
       </ul>
       <p class="nota-ia text-faint" data-sin-lectura>Esta ficha tiene imágenes generadas con inteligencia artificial.</p>
@@ -231,7 +337,7 @@
 <script src="../assets/nav.js?v=34297645" defer></script>
 <script src="../assets/datos.js?v=3095a753" defer></script>
 <script src="../assets/cuenta.js?v=7cf185cf" defer></script>
-<script src="../assets/arbol.js?v=068f8919" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
 <script src="../assets/siglas.js?v=334348b2" defer></script>
 <script src="../assets/preguntas.js?v=e8eed833" defer></script>
 <script src="../assets/quiz.js?v=20146d37" defer></script>

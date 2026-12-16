@@ -95,7 +95,8 @@
     },
     "RLHF": {
       "en": "Reinforcement Learning from Human Feedback",
-      "es": "ajuste de un modelo con las preferencias de personas"
+      "es": "ajuste de un modelo con las preferencias de personas",
+      "enlace": "fine-tuning"
     },
     "GPT": {
       "en": "Generative Pre-trained Transformer",
@@ -141,6 +142,35 @@
       "en": "Area Under the Curve",
       "es": "área bajo la curva ROC: lo bien que un clasificador separa las dos clases en todos los umbrales",
       "enlace": "model-evaluation-metrics"
+    },
+    "ROC": {
+      "en": "Receiver Operating Characteristic",
+      "es": "curva que muestra, para cada umbral, la tasa de verdaderos positivos frente a la de falsos positivos",
+      "enlace": "model-evaluation-metrics"
+    },
+    "PCA": {
+      "en": "Principal Component Analysis",
+      "es": "análisis de componentes principales: resume muchas columnas en unas pocas que conservan casi toda la información"
+    },
+    "MLOps": {
+      "en": "Machine Learning Operations",
+      "es": "automatizar el ciclo de vida de los modelos con prácticas del desarrollo de software",
+      "enlace": "machine-learning"
+    },
+    "DPO": {
+      "en": "Direct Preference Optimization",
+      "es": "ajuste de un modelo directamente con preferencias humanas, sin modelo de recompensa",
+      "enlace": "fine-tuning"
+    },
+    "RLAIF": {
+      "en": "Reinforcement Learning from AI Feedback",
+      "es": "como el RLHF, pero las comparaciones las hace otro modelo",
+      "enlace": "fine-tuning"
+    },
+    "DBSCAN": {
+      "en": "Density-Based Spatial Clustering of Applications with Noise",
+      "es": "clustering por densidad: encuentra grupos de forma irregular y marca los puntos aislados como ruido",
+      "enlace": "machine-learning"
     },
     "BLEU": {
       "leer": "blu",
@@ -475,6 +505,100 @@
         {
           "titulo": "Building with extended thinking (documentación de Anthropic)",
           "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+        }
+      ]
+    },
+    {
+      "id": "aprendizaje-supervisado",
+      "termino": "Aprendizaje supervisado",
+      "en": "Supervised learning",
+      "definicion": "Forma de entrenar en la que cada ejemplo trae su etiqueta, la respuesta correcta, y el modelo aprende a reproducirla en casos nuevos. Resuelve la clasificación (elegir una categoría) y la regresión (predecir un número). Su coste principal es conseguir etiquetas fiables.",
+      "tema": "machine-learning",
+      "fuentes": [
+        {
+          "titulo": "What is supervised learning? (IBM)",
+          "url": "https://www.ibm.com/think/topics/supervised-learning"
+        }
+      ]
+    },
+    {
+      "id": "aprendizaje-no-supervisado",
+      "termino": "Aprendizaje no supervisado",
+      "en": "Unsupervised learning",
+      "definicion": "Forma de entrenar con datos sin etiquetas: el algoritmo busca por su cuenta la estructura que hay en ellos. Sus usos clásicos son agrupar ejemplos parecidos (clustering), detectar anomalías y reducir el número de columnas.",
+      "tema": "machine-learning",
+      "fuentes": [
+        {
+          "titulo": "What is unsupervised learning? (IBM)",
+          "url": "https://www.ibm.com/think/topics/unsupervised-learning"
+        }
+      ]
+    },
+    {
+      "id": "aprendizaje-por-refuerzo",
+      "termino": "Aprendizaje por refuerzo",
+      "en": "Reinforcement learning",
+      "definicion": "Forma de aprender por prueba y error: un agente actúa en un entorno, recibe recompensas o castigos y aprende una política, qué acción elegir en cada situación para sumar la mayor recompensa a largo plazo. Es la base del RLHF con el que se ajustan los LLM.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "fine-tuning"
+      ],
+      "fuentes": [
+        {
+          "titulo": "What is reinforcement learning? (IBM)",
+          "url": "https://www.ibm.com/think/topics/reinforcement-learning"
+        }
+      ]
+    },
+    {
+      "id": "clustering",
+      "termino": "Clustering (agrupamiento)",
+      "en": "Clustering",
+      "definicion": "Técnica no supervisada que reparte los ejemplos en grupos de modo que los de un mismo grupo se parezcan entre sí y poco a los demás. El algoritmo más conocido es K-means, que necesita que se le diga cuántos grupos buscar.",
+      "tema": "machine-learning",
+      "fuentes": [
+        {
+          "titulo": "Clustering (Google for Developers)",
+          "url": "https://developers.google.com/machine-learning/clustering"
+        }
+      ]
+    },
+    {
+      "id": "matriz-de-confusion",
+      "termino": "Matriz de confusión",
+      "en": "Confusion matrix",
+      "definicion": "Tabla que cruza lo que predijo un clasificador con lo que era en realidad: verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos. De ella salen la exactitud, la precisión, la exhaustividad y F1.",
+      "tema": "model-evaluation-metrics",
+      "fuentes": [
+        {
+          "titulo": "Thresholds and the confusion matrix (Google ML Crash Course)",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+        }
+      ]
+    },
+    {
+      "id": "curva-roc",
+      "termino": "Curva ROC",
+      "en": "ROC curve",
+      "definicion": "Gráfico que muestra, para cada umbral de decisión de un clasificador, la tasa de verdaderos positivos frente a la de falsos positivos. El área bajo ella (AUC) resume en un número, de 0,5 (azar) a 1 (perfecto), lo bien que separa las clases.",
+      "tema": "model-evaluation-metrics",
+      "fuentes": [
+        {
+          "titulo": "ROC and AUC (Google ML Crash Course)",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"
+        }
+      ]
+    },
+    {
+      "id": "pipeline-ml",
+      "termino": "Pipeline de ML",
+      "en": "ML pipeline",
+      "definicion": "Secuencia de pasos que lleva de los datos brutos a un modelo en producción: definir el problema, recoger y preparar datos, crear características, entrenar, evaluar, desplegar y monitorizar. Al repetirse con cada reentrenamiento forma el ciclo de vida del modelo.",
+      "tema": "machine-learning",
+      "fuentes": [
+        {
+          "titulo": "Machine learning lifecycle (AWS Well-Architected)",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
         }
       ]
     }

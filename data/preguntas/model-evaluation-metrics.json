@@ -186,5 +186,92 @@
     "correctas": [0],
     "explicacion": "Un benchmark público mide tareas generales (y a veces el modelo ya vio sus preguntas al entrenarse); no garantiza el rendimiento en un caso concreto. Para decidir mandan las pruebas con datos propios. Nada indica que las pruebas internas estén mal o que haya trampa, y hay benchmarks de texto.",
     "fuentes": ["https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"]
+  },
+  {
+    "id": "model-evaluation-metrics-012",
+    "tipo": "unica",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "¿Qué representa el AUC de una curva ROC?",
+    "opciones": [
+      "Lo bien que separa las dos clases en todos los umbrales.",
+      "El porcentaje de predicciones correctas con el umbral de 0,5.",
+      "La distancia media entre el valor predicho y el valor real.",
+      "La proporción de casos positivos que hay en los datos de prueba."
+    ],
+    "correctas": [0],
+    "explicacion": "El AUC es el área bajo la curva ROC, que recorre todos los umbrales. Resume la capacidad de separar las clases sin depender de un umbral concreto: 1 es perfecto y 0,5, azar.",
+    "fuentes": ["https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"]
+  },
+  {
+    "id": "model-evaluation-metrics-013",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Un modelo tiene un AUC de 0,5. ¿Qué significa?",
+    "opciones": [
+      "Que acierta la mitad de los positivos y todos los negativos.",
+      "Que es un buen modelo, porque la mitad del área es lo habitual.",
+      "Que separa las clases igual que si eligiera al azar.",
+      "Que el umbral óptimo del modelo es exactamente 0,5."
+    ],
+    "correctas": [2],
+    "explicacion": "Un AUC de 0,5 corresponde a la diagonal de la curva ROC: ordenar los casos al azar. Un modelo útil está claramente por encima; por debajo de 0,5 acierta al revés.",
+    "fuentes": ["https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"]
+  },
+  {
+    "id": "model-evaluation-metrics-014",
+    "tipo": "emparejar",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Empareja cada eje de la curva ROC con su fórmula.",
+    "opciones": [
+      "Eje vertical: tasa de verdaderos positivos",
+      "Eje horizontal: tasa de falsos positivos"
+    ],
+    "destinos": [
+      "FP / (FP + VN)",
+      "VP / (VP + FN)"
+    ],
+    "correctas": [1, 0],
+    "explicacion": "La tasa de verdaderos positivos es la exhaustividad, VP / (VP + FN). La de falsos positivos es la parte de los negativos marcada por error, FP / (FP + VN).",
+    "fuentes": ["https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"]
+  },
+  {
+    "id": "model-evaluation-metrics-015",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Si se baja el umbral de un clasificador de fraude de 0,5 a 0,2, ¿qué suele pasar?",
+    "opciones": [
+      "Baja la exhaustividad y sube la precisión, porque marca menos casos.",
+      "No cambia nada, porque el umbral no afecta a la matriz de confusión.",
+      "Sube el AUC, porque la curva ROC se desplaza hacia arriba.",
+      "Sube la exhaustividad y aparecen más falsos positivos."
+    ],
+    "correctas": [3],
+    "explicacion": "Con un umbral más bajo se marcan más casos como fraude: se escapan menos (sube la exhaustividad) pero hay más falsas alarmas. El AUC no cambia, porque ya resume todos los umbrales.",
+    "fuentes": ["https://developers.google.com/machine-learning/crash-course/classification/thresholding", "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"]
+  },
+  {
+    "id": "model-evaluation-metrics-016",
+    "tipo": "unica",
+    "nivel": 3,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Con un fraude por cada mil operaciones, un modelo tiene un AUC de 0,97 pero genera cientos de falsas alarmas al día. ¿Qué conviene mirar además?",
+    "opciones": [
+      "La exactitud, que con clases desequilibradas refleja mejor el problema.",
+      "La curva de precisión y exhaustividad, que se centra en la clase rara.",
+      "El RMSE, porque mide mejor los errores grandes que el AUC.",
+      "Ninguna otra: un AUC de 0,97 garantiza que el modelo es útil."
+    ],
+    "correctas": [1],
+    "explicacion": "Con clases muy desequilibradas la tasa de falsos positivos se queda pequeña aunque las falsas alarmas sean muchas en números absolutos, y el AUC parece excelente. La curva de precisión y exhaustividad muestra qué parte de lo marcado es fraude de verdad.",
+    "fuentes": ["https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"]
   }
 ]

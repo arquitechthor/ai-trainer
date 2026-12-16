@@ -2,6 +2,8 @@
  * Portada de AI Trainer (index.html): tarjetas de certificaciones (data/certificaciones.json) y catálogo de
  * temas (data/nodos.json) agrupado por bloque, al estilo del catálogo de servicios de AWS Trainer.
  * Filtros en la URL (?q=&bloque=&estado=&cert=) para poder compartir o volver a una búsqueda.
+ * El texto busca también en el "indice" de cada tema (conceptos tratados dentro de su ficha): la tarjeta
+ * dice qué conceptos coinciden y lleva directamente a la sección del primero.
  * El estado de cada tema (leída, preguntas acertadas) sale de spider.leidas y spider.progreso, que son
  * los mismos de Tech Trainer: AI Trainer nació separando su área de IA.
  */
@@ -151,9 +153,11 @@
     if (pr) chips.push(pr.finalizado ? '<span class="badge badge-leida">Test superado</span>' : `<span class="badge badge-pendiente">Test ${pr.aciertos}/${pr.total}</span>`);
     if (n.audio) chips.push('<span class="badge badge-publicado">🎧 Audio</span>');
     const cs = [...(certsDe.get(n.id) || [])].map((c) => `<span class="chip chip-cert">${esc(c)}</span>`).join('');
+    const enFicha = estado.q ? A.enIndice(n, estado.q) : [];
+    const href = D.urlFicha(n) + (enFicha.length ? `#${encodeURIComponent(enFicha[0].ancla)}` : '');
     const padre = datos.porId.get(n.padre);
     const ruta = padre && padre.id !== AREA && padre.id !== (bloqueDe.get(n.id) || {}).id ? `${D.nombreTexto(padre)} › ` : '';
-    return `<a class="service-card${pub ? '' : ' service-card-pendiente'}" href="${esc(D.urlFicha(n))}">
+    return `<a class="service-card${pub ? '' : ' service-card-pendiente'}" href="${esc(href)}">
         <div class="service-card-head">
           <div class="service-card-title">${D.iconoArea(area)}<div>
             <h3>${D.nombreHtml(n)}</h3>
@@ -161,6 +165,7 @@
           </div></div>
         </div>
         ${n.frase ? `<p class="service-resumen">${esc(n.frase)}</p>` : ''}
+        ${enFicha.length ? `<p class="service-indice"><span>En la ficha:</span> ${enFicha.map((x) => esc(x.nombre)).join(' · ')}</p>` : ''}
         <div class="chips">${chips.join('')}</div>
         ${cs ? `<div class="chips">${cs}</div>` : ''}
       </a>`;
@@ -178,7 +183,7 @@
     if (estado.q) {
       const q = A.normalizar(estado.q).trim();
       const texto = A.normalizar([n.nombre, n.nombreEs, n.frase, ...(n.alias || [])].join(' '));
-      if (!texto.includes(q)) return false;
+      if (!texto.includes(q) && !A.enIndice(n, q).length) return false;
     }
     return true;
   }
@@ -234,4 +239,31 @@
   if (location.hash === '#catalogo' && (estado.bloque || estado.cert)) {
     document.getElementById('catalogo').scrollIntoView({ block: 'start' });
   }
+})();
+
+/**
+ * Sección "Certificaciones" de la portada: plegada al cargar, como en AWS Trainer. El botón bajo su
+ * descripción la despliega y desaparece (no se vuelve a ocultar salvo recargando). Los enlaces a
+ * #certificaciones (botón de la cabecera, menú) y llegar con ese ancla también la despliegan.
+ */
+(function () {
+  const boton = document.getElementById('cert-desplegar');
+  const cuerpo = document.getElementById('cert-cuerpo');
+  if (!boton || !cuerpo) return;
+
+  function desplegar(enfocar) {
+    if (!cuerpo.hidden) return;
+    cuerpo.hidden = false;
+    boton.setAttribute('aria-expanded', 'true');
+    boton.hidden = true;
+    if (enfocar) {
+      cuerpo.setAttribute('tabindex', '-1');
+      cuerpo.focus({ preventScroll: true });
+    }
+  }
+
+  boton.addEventListener('click', () => desplegar(true));
+  document.querySelectorAll('a[href$="#certificaciones"]').forEach((a) => a.addEventListener('click', () => desplegar(false)));
+  if (location.hash === '#certificaciones') desplegar(false);
+  window.addEventListener('hashchange', () => { if (location.hash === '#certificaciones') desplegar(false); });
 })();

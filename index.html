@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=a10fbbff">
+<link rel="stylesheet" href="styles.css?v=3dd5ac2a">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -58,10 +58,13 @@
       <h2>Certificaciones</h2>
       <p>Cada dominio del examen, con su peso y las fichas que lo cubren. Pulsa «Ver temas» para filtrar el
         catálogo o «Practicar» para un simulacro con las preguntas de esas fichas.</p>
+      <button class="btn btn-secondary cert-desplegar" type="button" id="cert-desplegar" aria-controls="cert-cuerpo" aria-expanded="false">Ver certificaciones</button>
     </div>
-    <p class="callout cert-aviso" id="cert-aviso" hidden></p>
-    <div class="grid grid-2 cert-grid" id="cert-grid">
-      <p class="text-faint">Cargando…</p>
+    <div id="cert-cuerpo" hidden>
+      <p class="callout cert-aviso" id="cert-aviso" hidden></p>
+      <div class="grid grid-2 cert-grid" id="cert-grid">
+        <p class="text-faint">Cargando…</p>
+      </div>
     </div>
   </div>
 </section>
@@ -78,7 +81,7 @@
       <div class="filter-row">
         <label class="field">
           <span class="field-label">Buscar tema</span>
-          <input class="input" type="search" id="f-q" placeholder="Nombre o idea: RAG, tokens, agentes…" autocomplete="off">
+          <input class="input" type="search" id="f-q" placeholder="Tema o concepto: RAG, clustering, curva ROC…" autocomplete="off">
         </label>
         <label class="field">
           <span class="field-label">Bloque</span>
@@ -150,7 +153,7 @@
 <script src="assets/nav.js?v=34297645" defer></script>
 <script src="assets/datos.js?v=3095a753" defer></script>
 <script src="assets/cuenta.js?v=7cf185cf" defer></script>
-<script src="assets/arbol.js?v=068f8919" defer></script>
-<script src="assets/catalogo.js?v=a708a736" defer></script>
+<script src="assets/arbol.js?v=9d82ce61" defer></script>
+<script src="assets/catalogo.js?v=0052e906" defer></script>
 </body>
 </html>

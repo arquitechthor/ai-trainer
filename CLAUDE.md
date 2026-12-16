@@ -19,6 +19,11 @@ What differs here:
   (`data/certificaciones.json`: domains with weight and the topics that cover each one) and topic cards grouped by
   block (the direct children of `ai`), filters in the URL (`?q=&bloque=&estado=&cert=`). `tema.js` says "Catálogo"
   where Tech Trainer says "Mapa" and "Ver en el catálogo" links to `index.html?bloque=<block>#catalogo`.
+- **`indice` on a node** (`[{"nombre", "ancla", "alias"?}]`): concepts explained inside its ficha (clustering, curva
+  ROC, RLHF…). The catalog search (`SpiderArbol.enIndice`, matching from the start of a word) finds them, the card
+  says "En la ficha: …" and links to `temas/<id>.html#<ancla>`. The validator checks that each `ancla` is an `id` in
+  the ficha. When a ficha gains a section worth finding, add it here. `importar_ai.py` copies it to Tech Trainer,
+  whose map search uses the same `arbol.js`.
 - `practica.html` + `assets/practica.js`: practice per certification (`?cert=<code>[&dominio=<n>]`), questions
   spread by domain weight. AIF-C01 uses the questions tagged `AIF-C01` and their own `dominio`; the Anthropic ones
   (CCAO-F, CCDV-F, CCAR-F) use every question of the topics mapped to each domain. Answers count in each topic's

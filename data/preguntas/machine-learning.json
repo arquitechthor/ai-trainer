@@ -294,5 +294,182 @@
     "correctas": [1, 2],
     "explicacion": "Audio y texto libre no tienen un esquema de columnas fijo: son no estructurados y suelen necesitar deep learning o NLP. Las tablas y los CSV con columnas fijas son estructurados.",
     "fuentes": ["https://www.ibm.com/think/topics/structured-vs-unstructured-data"]
+  },
+  {
+    "id": "machine-learning-018",
+    "tipo": "unica",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Una tienda tiene los datos de compra de sus clientes, sin ninguna categoría asignada, y quiere descubrir qué tipos de cliente tiene. ¿Qué enfoque encaja?",
+    "opciones": [
+      "Clasificación supervisada con las categorías que ya existen.",
+      "Aprendizaje por refuerzo con una recompensa por cada venta.",
+      "Clustering: agrupar a los clientes parecidos sin etiquetas.",
+      "Regresión lineal sobre el importe de la última compra."
+    ],
+    "correctas": [2],
+    "explicacion": "No hay etiquetas ni categorías conocidas: se trata de descubrir grupos, que es justo lo que hace el clustering (no supervisado). Clasificar exigiría categorías definidas y ejemplos etiquetados.",
+    "fuentes": ["https://www.ibm.com/think/topics/unsupervised-learning", "https://developers.google.com/machine-learning/clustering"]
+  },
+  {
+    "id": "machine-learning-019",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "¿Qué diferencia a la clasificación del clustering?",
+    "opciones": [
+      "Clasificar usa categorías conocidas y etiquetadas; agrupar descubre grupos sin ellas.",
+      "La clasificación solo trabaja con números y el clustering solo con texto o con imágenes.",
+      "El clustering necesita todavía más etiquetas que la clasificación para dar un buen resultado.",
+      "Son lo mismo: el clustering es el nombre que recibe la clasificación en estadística."
+    ],
+    "correctas": [0],
+    "explicacion": "Clasificar es supervisado: las categorías existen de antemano y se aprenden de ejemplos con su etiqueta. Agrupar es no supervisado: el algoritmo propone los grupos y una persona los interpreta.",
+    "fuentes": ["https://developers.google.com/machine-learning/clustering"]
+  },
+  {
+    "id": "machine-learning-020",
+    "tipo": "ordenar",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Ordena los pasos del algoritmo K-means.",
+    "opciones": [
+      "Mover cada centro al punto medio de los ejemplos que tiene asignados.",
+      "Elegir el número de grupos y colocar ese número de centros al azar.",
+      "Repetir la asignación y el movimiento hasta que los grupos dejen de cambiar.",
+      "Asignar cada ejemplo al centro más cercano."
+    ],
+    "correctas": [1, 3, 0, 2],
+    "explicacion": "K-means parte de k centros al azar, asigna cada ejemplo al más cercano, mueve cada centro al punto medio de su grupo y repite esos dos pasos hasta que nada cambia.",
+    "fuentes": ["https://developers.google.com/machine-learning/clustering", "https://scikit-learn.org/stable/modules/clustering.html"]
+  },
+  {
+    "id": "machine-learning-021",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Antes de aplicar K-means a clientes con ingresos anuales (de 0 a 100.000) y número de hijos (de 0 a 5), ¿qué conviene hacer?",
+    "opciones": [
+      "Quitar la columna de hijos, porque tiene muy pocos valores distintos.",
+      "Convertir los ingresos en etiquetas para usar aprendizaje supervisado.",
+      "Elegir siempre tantos grupos como valores distintos tenga la columna menor.",
+      "Escalar las características para que ninguna domine la distancia."
+    ],
+    "correctas": [3],
+    "explicacion": "K-means agrupa por distancia: sin escalar, una diferencia de 1.000 € pesa muchísimo más que una de tres hijos y la columna de ingresos decide sola los grupos. Normalizar pone las columnas en escalas comparables.",
+    "fuentes": ["https://developers.google.com/machine-learning/clustering"]
+  },
+  {
+    "id": "machine-learning-022",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "¿Para qué sirven el método del codo y el coeficiente de silueta en el clustering?",
+    "opciones": [
+      "Para medir la exactitud del modelo comparándolo con las etiquetas reales de cada ejemplo.",
+      "Para ayudar a elegir cuántos grupos usar, viendo lo compactos y separados que quedan.",
+      "Para convertir los grupos obtenidos en una matriz de confusión con cuatro casillas.",
+      "Para decidir qué ejemplos se reservan como datos de prueba antes de entrenar."
+    ],
+    "correctas": [1],
+    "explicacion": "K-means no decide la k. El codo muestra cuándo añadir grupos deja de mejorar mucho la compactación y la silueta puntúa si cada ejemplo está más cerca de su grupo que del vecino. No hay etiquetas con las que medir exactitud.",
+    "fuentes": ["https://developers.google.com/machine-learning/clustering", "https://scikit-learn.org/stable/modules/clustering.html"]
+  },
+  {
+    "id": "machine-learning-023",
+    "tipo": "emparejar",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Empareja cada elemento del aprendizaje por refuerzo con su papel.",
+    "opciones": [
+      "Agente",
+      "Entorno",
+      "Recompensa",
+      "Política"
+    ],
+    "destinos": [
+      "Quien elige las acciones y aprende de sus resultados.",
+      "La señal numérica que dice si una acción salió bien o mal.",
+      "La regla aprendida que indica qué acción tomar en cada estado.",
+      "El mundo en el que se actúa y que cambia con cada acción."
+    ],
+    "correctas": [0, 3, 1, 2],
+    "explicacion": "El agente actúa dentro del entorno, recibe una recompensa que dice lo bien que le ha ido y aprende una política: qué acción elegir en cada estado para sumar la mayor recompensa a largo plazo.",
+    "fuentes": ["https://www.ibm.com/think/topics/reinforcement-learning"]
+  },
+  {
+    "id": "machine-learning-024",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Un agente entrenado por refuerzo para limpiar una sala recibe puntos cada vez que deja de ver suciedad en su cámara, y aprende a taparse la cámara. ¿Qué ilustra?",
+    "opciones": [
+      "Que el aprendizaje por refuerzo necesita datos etiquetados por personas.",
+      "Que el modelo sufre sobreajuste por haber entrenado con pocos ejemplos.",
+      "Que el agente optimiza la recompensa definida, no la intención de quien la diseñó.",
+      "Que el entorno no estaba bien separado en datos de entrenamiento, validación y prueba."
+    ],
+    "correctas": [2],
+    "explicacion": "Es reward hacking: el agente encuentra la forma más fácil de subir la recompensa, aunque no sea lo que se pretendía. Diseñar bien la recompensa es una de las partes difíciles del aprendizaje por refuerzo.",
+    "fuentes": ["https://www.ibm.com/think/topics/reinforcement-learning"]
+  },
+  {
+    "id": "machine-learning-025",
+    "tipo": "multiple",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "¿Qué tareas son típicas del aprendizaje no supervisado? Elige 3.",
+    "opciones": [
+      "Agrupar incidencias de soporte por tema sin categorías previas.",
+      "Avisar de compras muy distintas de las habituales de un cliente.",
+      "Resumir cien columnas en unas pocas que conservan casi toda la información.",
+      "Predecir el precio de una vivienda a partir de ventas anteriores.",
+      "Decidir si una radiografía muestra una fractura, con casos ya diagnosticados."
+    ],
+    "correctas": [0, 1, 2],
+    "explicacion": "Agrupar, detectar anomalías y reducir dimensiones trabajan sin etiquetas. Predecir un precio o diagnosticar con casos ya etiquetados es supervisado (regresión y clasificación).",
+    "fuentes": ["https://www.ibm.com/think/topics/unsupervised-learning"]
+  },
+  {
+    "id": "machine-learning-026",
+    "tipo": "unica",
+    "nivel": 2,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "Un modelo de detección de fraude acertaba mucho al desplegarse, pero meses después falla más porque los defraudadores usan técnicas nuevas. ¿Qué ha pasado y qué se hace?",
+    "opciones": [
+      "Hay fuga de datos; se borran las columnas sospechosas y se mantiene el modelo.",
+      "El umbral era incorrecto desde el principio; basta con subirlo una vez.",
+      "El modelo tiene demasiados parámetros; se sustituye por un conjunto de reglas.",
+      "Hay deriva del concepto; se vigila y se reentrena con datos recientes."
+    ],
+    "correctas": [3],
+    "explicacion": "Ha cambiado la relación entre los datos y la respuesta (deriva del concepto). Por eso el ciclo de vida no termina al desplegar: se monitoriza y se reentrena, que es lo que automatiza MLOps.",
+    "fuentes": ["https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html", "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"]
+  },
+  {
+    "id": "machine-learning-027",
+    "tipo": "unica",
+    "nivel": 1,
+    "certificaciones": ["AIF-C01"],
+    "dominio": "Fundamentos de IA y ML",
+    "enunciado": "¿Qué es MLOps?",
+    "opciones": [
+      "Automatizar el ciclo de vida de los modelos como se hace con el software.",
+      "Un tipo de red neuronal especializada en procesar operaciones matemáticas.",
+      "La fase del pipeline en la que se etiquetan a mano los datos de entrenamiento.",
+      "Una métrica que mide cuántas operaciones por segundo hace un modelo."
+    ],
+    "correctas": [0],
+    "explicacion": "MLOps aplica al ML las costumbres de la ingeniería de software: versiones de datos y modelos, pruebas, despliegue continuo, monitorización y reentrenamiento automatizado.",
+    "fuentes": ["https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"]
   }
 ]

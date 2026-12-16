@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Métricas de evaluación de modelos — AI Trainer</title>
-<meta name="description" content="Cómo se mide si un modelo funciona: exactitud, precisión, exhaustividad y F1 en clasificación; ROUGE, BLEU, BERTScore y LLM como juez en IA generativa; y las métricas de negocio.">
+<meta name="description" content="Cómo se mide si un modelo funciona: matriz de confusión, exactitud, precisión, exhaustividad, F1, curva ROC y AUC en clasificación; MAE y RMSE en regresión; ROUGE, BLEU, BERTScore y LLM como juez en IA generativa; y las métricas de negocio.">
 <link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/model-evaluation-metrics.html">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../styles.css?v=a10fbbff">
+<link rel="stylesheet" href="../styles.css?v=3dd5ac2a">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -78,7 +78,58 @@
       <p>Precisión y exhaustividad tiran en direcciones opuestas: si el modelo marca más casos como fraude, detecta más
         (sube la exhaustividad) pero da más falsas alarmas (baja la precisión). El punto de equilibrio lo decide el negocio,
         según qué error es más caro. Otra métrica habitual, el <strong>AUC</strong>, resume lo bien que el modelo separa las
-        dos clases en todos los umbrales posibles, sin tener que elegir uno.</p>
+        dos clases en todos los umbrales posibles, sin tener que elegir uno (se explica <a href="#roc-auc">a
+        continuación</a>).</p>
+
+      <h2 id="roc-auc">Umbral, curva ROC y AUC</h2>
+      <p>La mayoría de clasificadores no responden directamente «fraude» o «normal»: dan una <strong>probabilidad</strong>
+        (0,83 de que sea fraude) y una regla la convierte en decisión: si pasa del <strong>umbral</strong>, es fraude. El
+        umbral no lo aprende el modelo; lo elige quien lo usa. Con un umbral de 0,5 salen unas casillas en la matriz de
+        confusión; con 0,2 se marcan muchos más casos, suben los aciertos y también las falsas alarmas. Cada umbral da una
+        matriz distinta.</p>
+      <p>La <strong>curva ROC</strong> dibuja todas esas matrices a la vez. Para cada umbral posible marca un punto con dos
+        tasas:</p>
+      <ul>
+        <li><strong>Tasa de verdaderos positivos</strong> (eje vertical)<strong>:</strong> es la exhaustividad,
+          VP / (VP + FN): qué parte de los fraudes reales detecta.</li>
+        <li><strong>Tasa de falsos positivos</strong> (eje horizontal)<strong>:</strong> FP / (FP + VN): qué parte de las
+          transacciones normales marca por error.</li>
+      </ul>
+      <figure class="imagen-recurso" data-sin-lectura>
+        <svg viewBox="0 0 320 300" width="320" height="300" role="img" aria-labelledby="roc-titulo" style="max-width:100%;height:auto">
+          <title id="roc-titulo">Curva ROC de ejemplo: un modelo bueno se curva hacia la esquina superior izquierda, por encima de la diagonal del azar.</title>
+          <rect x="50" y="20" width="250" height="230" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+          <line x1="50" y1="250" x2="300" y2="20" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="6 5"/>
+          <path d="M50 250 C 60 120, 110 45, 300 20" fill="none" stroke="#2f7d6d" stroke-width="3"/>
+          <path d="M50 250 C 50 250, 50 20, 50 20 L 300 20" fill="none" stroke="#b5651d" stroke-width="2" stroke-dasharray="2 4"/>
+          <text x="175" y="285" text-anchor="middle" font-size="13" fill="currentColor">Tasa de falsos positivos</text>
+          <text x="18" y="135" text-anchor="middle" font-size="13" fill="currentColor" transform="rotate(-90 18 135)">Tasa de verdaderos positivos</text>
+          <text x="44" y="254" text-anchor="end" font-size="11" fill="currentColor">0</text>
+          <text x="44" y="25" text-anchor="end" font-size="11" fill="currentColor">1</text>
+          <text x="300" y="266" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+          <text x="190" y="160" font-size="12" fill="currentColor">azar (AUC 0,5)</text>
+          <text x="125" y="125" font-size="12" fill="#2f7d6d">modelo (AUC ≈ 0,85)</text>
+          <text x="58" y="38" font-size="12" fill="#b5651d">perfecto (AUC 1)</text>
+        </svg>
+        <figcaption>La diagonal es un modelo que acierta por azar; cuanto más se acerca la curva a la esquina superior
+          izquierda, mejor separa las clases.</figcaption>
+      </figure>
+      <p>Un umbral altísimo no marca nada (punto 0,0, abajo a la izquierda); uno bajísimo lo marca todo (punto 1,1, arriba a
+        la derecha). Entre medias, un buen modelo sube deprisa: detecta casi todos los fraudes con pocas falsas alarmas. Un
+        modelo que adivina al azar queda sobre la <strong>diagonal</strong>.</p>
+      <p>El <strong>AUC</strong> es el área bajo esa curva, un número entre 0 y 1:</p>
+      <ul>
+        <li><strong>1:</strong> separa las dos clases a la perfección. <strong>0,5:</strong> no mejor que lanzar una moneda.
+          <strong>Por debajo de 0,5:</strong> acierta al revés (algo está mal, a menudo las etiquetas invertidas).</li>
+        <li><strong>Cómo leerlo:</strong> es la probabilidad de que, tomando al azar un caso positivo y uno negativo, el
+          modelo dé más puntuación al positivo. Un AUC de 0,85 significa que lo ordena bien el 85 % de las veces.</li>
+        <li><strong>Para qué sirve:</strong> comparar modelos antes de elegir umbral, porque no depende de él. Después hay que
+          elegir el umbral igualmente, mirando el coste de cada tipo de error.</li>
+        <li><strong>Su límite:</strong> con clases muy desequilibradas (un fraude por cada mil operaciones) la tasa de falsos
+          positivos se queda pequeña aunque haya muchas falsas alarmas en números absolutos, y el AUC puede parecer
+          excelente. Ahí se mira también la <strong>curva de precisión y exhaustividad</strong>, que se fija en la clase
+          rara.</li>
+      </ul>
 
       <h2 id="regresion">Regresión: cuánto se equivoca</h2>
       <p>Cuando el modelo predice un número (<a class="concepto" data-concepto="regresion">regresión</a>), se mide la
@@ -178,6 +229,8 @@
 
       <h2 id="fuentes">Fuentes</h2>
       <ul>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding" target="_blank" rel="noopener">Thresholds and the confusion matrix</a> y
+          <a href="https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc" target="_blank" rel="noopener">ROC and AUC</a> (Google ML Crash Course, consultadas el 16/12/2026).</li>
         <li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">Classification: Accuracy, recall, precision, and related metrics</a> (Machine Learning Crash Course, Google, consultada el 20/11/2026).</li>
         <li><a href="https://aclanthology.org/W04-1013/" target="_blank" rel="noopener">ROUGE: A Package for Automatic Evaluation of Summaries</a> (Lin, 2004, consultada el 20/11/2026).</li>
         <li><a href="https://aclanthology.org/P02-1040/" target="_blank" rel="noopener">BLEU: a Method for Automatic Evaluation of Machine Translation</a> (Papineni et al., 2002, consultada el 20/11/2026).</li>
@@ -229,7 +282,7 @@
 <script src="../assets/nav.js?v=34297645" defer></script>
 <script src="../assets/datos.js?v=3095a753" defer></script>
 <script src="../assets/cuenta.js?v=7cf185cf" defer></script>
-<script src="../assets/arbol.js?v=068f8919" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
 <script src="../assets/siglas.js?v=334348b2" defer></script>
 <script src="../assets/preguntas.js?v=e8eed833" defer></script>
 <script src="../assets/quiz.js?v=20146d37" defer></script>
