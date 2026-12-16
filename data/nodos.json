@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "ai-trainer",
+    "nombre": "AI Trainer",
+    "tipo": "raiz",
+    "frase": "Fichas, evaluaciones y certificaciones de IA, de los fundamentos a los agentes."
+  },
+  {
+    "id": "ai",
+    "nombre": "AI Engineering",
+    "nombreEs": "Ingeniería de IA",
+    "nombreCorto": "IA",
+    "tipo": "area",
+    "padre": "ai-trainer",
+    "area": "ai",
+    "color": "#6a5eed",
+    "frase": "Modelos de lenguaje, agentes, integración en aplicaciones, producción y gobierno de la IA.",
+    "estado": "publicado",
+    "volatil": true,
+    "revisado": "2026-11-03"
+  },
+  {
+    "id": "artificial-intelligence",
+    "nombre": "Artificial Intelligence",
+    "nombreEs": "Inteligencia artificial",
+    "tipo": "tema",
+    "padre": "ai",
+    "area": "ai",
+    "frase": "Máquinas que aprenden, razonan y deciden: el paraguas de ML, deep learning y modelos.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-25",
+    "alias": [
+      "IA",
+      "AI"
+    ],
+    "audio": true
+  },
+  {
+    "id": "machine-learning",
+    "nombre": "Machine Learning",
+    "nombreEs": "Aprendizaje automático",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Sistemas que descubren patrones en datos de ejemplo en vez de seguir reglas escritas.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-03",
+    "alias": [
+      "ML"
+    ],
+    "relacionados": [
+      "aws-machine-learning"
+    ],
+    "audio": true
+  },
+  {
+    "id": "deep-learning",
+    "nombre": "Deep Learning",
+    "nombreEs": "Aprendizaje profundo",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Redes neuronales de muchas capas que extraen solas los rasgos de imagen, voz o texto.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-03",
+    "alias": [
+      "DL"
+    ],
+    "audio": true
+  },
+  {
+    "id": "generative-ai",
+    "nombre": "Generative AI",
+    "nombreEs": "IA generativa",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Modelos que crean contenido nuevo (texto, imagen, audio o código) a partir de un prompt.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-03",
+    "alias": [
+      "GenAI"
+    ]
+  },
+  {
+    "id": "llms",
+    "nombre": "Large Language Models (LLMs)",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Redes Transformer que predicen el siguiente token tras leer enormes cantidades de texto.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-13",
+    "alias": [
+      "LLM"
+    ]
+  },
+  {
+    "id": "tokens-context-window",
+    "nombre": "Tokens & Context Window",
+    "nombreEs": "Tokens y ventana de contexto",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "frase": "Las piezas en que se parte el texto y el límite de lo que el modelo lee de una vez.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "sampling-parameters",
+      "prompt-caching"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Token",
+      "Ventana de contexto",
+      "max_tokens"
+    ]
+  },
+  {
+    "id": "sampling-parameters",
+    "nombre": "Sampling Parameters (Temperature, Top-p)",
+    "nombreEs": "Parámetros de muestreo",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "frase": "Deciden cuánto se arriesga el modelo al escoger cada palabra: previsible o variado.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-16",
+    "relacionados": [
+      "tokens-context-window",
+      "reasoning-models",
+      "hallucinations",
+      "structured-outputs",
+      "evals"
+    ],
+    "alias": [
+      "Temperatura",
+      "Top-p",
+      "Top-k",
+      "Muestreo"
+    ]
+  },
+  {
+    "id": "inference-vs-training",
+    "nombre": "Inference vs Training",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "hallucinations",
+    "nombre": "Hallucinations",
+    "nombreEs": "Alucinaciones",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "frase": "Respuestas que suenan seguras pero son falsas, y cómo anclar el modelo a sus fuentes.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "sampling-parameters",
+      "responsible-ai",
+      "rag"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Alucinación",
+      "Grounding",
+      "Anclaje"
+    ]
+  },
+  {
+    "id": "model-selection",
+    "nombre": "Model Selection (quality, cost, latency)",
+    "nombreEs": "Selección de modelo",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "frase": "Elegir el LLM más barato y rápido que hace bien cada tarea, midiendo con casos propios.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "model-evaluation-metrics",
+      "reasoning-models",
+      "llm-cost-latency"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Elegir modelo"
+    ]
+  },
+  {
+    "id": "reasoning-models",
+    "nombre": "Reasoning Models",
+    "nombreEs": "Modelos de razonamiento",
+    "tipo": "tema",
+    "padre": "llms",
+    "area": "ai",
+    "frase": "Piensan paso a paso antes de contestar: más acierto a cambio de tiempo y coste.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-06",
+    "relacionados": [
+      "sampling-parameters",
+      "model-selection"
+    ]
+  },
+  {
+    "id": "prompt-engineering",
+    "nombre": "Prompt Engineering",
+    "nombreEs": "Ingeniería de prompts",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Escribir las instrucciones de un LLM para lograr respuestas útiles y repetibles.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "prompt-injection",
+      "system-prompt"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Zero-shot",
+      "Few-shot",
+      "Chain-of-thought",
+      "Cadena de pensamiento",
+      "Prompt negativo"
+    ]
+  },
+  {
+    "id": "system-prompt",
+    "nombre": "System Prompt",
+    "tipo": "tema",
+    "padre": "prompt-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "prompt-engineering"
+    ]
+  },
+  {
+    "id": "few-shot-prompting",
+    "nombre": "Few-Shot Prompting",
+    "tipo": "tema",
+    "padre": "prompt-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "context-engineering",
+    "nombre": "Context Engineering",
+    "tipo": "tema",
+    "padre": "prompt-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "rag",
+    "nombre": "RAG",
+    "nombreEs": "Generación aumentada por recuperación",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Buscar los documentos relevantes y dárselos al modelo para que responda con ellos.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "fine-tuning",
+      "spring-ai",
+      "model-evaluation-metrics",
+      "hallucinations",
+      "embeddings"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Retrieval-Augmented Generation",
+      "Knowledge Bases"
+    ]
+  },
+  {
+    "id": "chunking",
+    "nombre": "Chunking",
+    "tipo": "tema",
+    "padre": "rag",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "semantic-hybrid-search",
+    "nombre": "Semantic & Hybrid Search",
+    "tipo": "tema",
+    "padre": "rag",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "embeddings"
+    ]
+  },
+  {
+    "id": "reranking",
+    "nombre": "Reranking",
+    "tipo": "tema",
+    "padre": "rag",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "fine-tuning",
+    "nombre": "Fine-Tuning",
+    "nombreEs": "Ajuste fino",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Seguir entrenando un modelo con ejemplos propios para especializarlo en una tarea.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "rag"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Ajuste fino",
+      "Instruction tuning",
+      "Destilación",
+      "LoRA",
+      "PEFT",
+      "Preentrenamiento continuo"
+    ]
+  },
+  {
+    "id": "model-evaluation-metrics",
+    "nombre": "Model Evaluation Metrics",
+    "nombreEs": "Métricas de evaluación de modelos",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Exactitud, precisión, F1, ROUGE o BLEU: números para saber si un sistema de IA acierta.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "evals",
+      "model-selection",
+      "rag"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1",
+      "ROUGE",
+      "BLEU",
+      "BERTScore",
+      "LLM-as-a-judge",
+      "Matriz de confusión"
+    ]
+  },
+  {
+    "id": "ai-agents",
+    "nombre": "AI Agents",
+    "nombreEs": "Agentes de IA",
+    "tipo": "tema",
+    "padre": "artificial-intelligence",
+    "area": "ai",
+    "frase": "Un LLM que decide en bucle qué herramienta usar hasta cumplir el objetivo que le dan.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "revisado": "2026-11-13"
+  },
+  {
+    "id": "tool-calling",
+    "nombre": "Tool Calling",
+    "tipo": "tema",
+    "padre": "ai-agents",
+    "area": "ai",
+    "frase": "El modelo pide ejecutar funciones de tu aplicación y sigue con lo que devuelven",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "mcp",
+      "spring-ai",
+      "langchain4j",
+      "structured-outputs"
+    ],
+    "revisado": "2026-11-27",
+    "alias": [
+      "Function calling",
+      "Llamada a herramientas",
+      "@Tool"
+    ]
+  },
+  {
+    "id": "agent-loop",
+    "nombre": "Agent Loop",
+    "tipo": "tema",
+    "padre": "ai-agents",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "agent-memory",
+    "nombre": "Agent Memory",
+    "tipo": "tema",
+    "padre": "ai-agents",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "multi-agent-orchestration",
+    "nombre": "Multi-Agent Orchestration",
+    "tipo": "tema",
+    "padre": "ai-agents",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "human-in-the-loop",
+    "nombre": "Human-in-the-Loop",
+    "tipo": "tema",
+    "padre": "ai-agents",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "ai-assisted-software-engineering",
+    "nombre": "AI-Assisted Software Engineering",
+    "nombreEs": "Ingeniería de software asistida por IA",
+    "tipo": "bloque",
+    "padre": "ai",
+    "area": "ai",
+    "frase": "Programar con asistentes y agentes: especificaciones, contexto, pruebas y revisión."
+  },
+  {
+    "id": "ai-coding-assistants",
+    "nombre": "AI Coding Assistants",
+    "tipo": "tema",
+    "padre": "ai-assisted-software-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "agentic-development",
+    "nombre": "Agentic Development",
+    "tipo": "tema",
+    "padre": "ai-assisted-software-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "spec-driven-development",
+    "nombre": "Spec-Driven Development",
+    "tipo": "tema",
+    "padre": "agentic-development",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "project-context-files",
+    "nombre": "Project Context Files (CLAUDE.md, AGENTS.md…)",
+    "tipo": "tema",
+    "padre": "agentic-development",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "skills-subagents",
+    "nombre": "Skills & Subagents",
+    "tipo": "tema",
+    "padre": "agentic-development",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "ai-powered-testing",
+    "nombre": "AI-Powered Testing",
+    "tipo": "tema",
+    "padre": "ai-assisted-software-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "reviewing-ai-generated-code",
+    "nombre": "Reviewing AI-Generated Code",
+    "tipo": "tema",
+    "padre": "ai-assisted-software-engineering",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "ai-integration",
+    "nombre": "AI Integration",
+    "nombreEs": "Integración de IA",
+    "tipo": "bloque",
+    "padre": "ai",
+    "area": "ai",
+    "frase": "Llamar a modelos desde una aplicación: APIs, embeddings, vectores, MCP y Java.",
+    "estado": "publicado",
+    "volatil": true,
+    "revisado": "2026-11-13"
+  },
+  {
+    "id": "model-apis",
+    "nombre": "Model APIs",
+    "tipo": "tema",
+    "padre": "ai-integration",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "structured-outputs",
+    "nombre": "Structured Outputs",
+    "tipo": "tema",
+    "padre": "model-apis",
+    "area": "ai",
+    "frase": "Respuestas del modelo en JSON que cumplen un esquema y se leen como datos en código",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "spring-ai",
+      "sampling-parameters",
+      "langchain4j",
+      "tool-calling",
+      "evals"
+    ],
+    "revisado": "2026-11-27",
+    "alias": [
+      "Salidas estructuradas",
+      "JSON Schema",
+      "Modo JSON"
+    ]
+  },
+  {
+    "id": "streaming",
+    "nombre": "Streaming",
+    "tipo": "tema",
+    "padre": "model-apis",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "prompt-caching",
+    "nombre": "Prompt Caching",
+    "tipo": "tema",
+    "padre": "model-apis",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "caching",
+      "tokens-context-window"
+    ]
+  },
+  {
+    "id": "rate-limits-retries-fallbacks",
+    "nombre": "Rate Limits, Retries & Fallbacks",
+    "tipo": "tema",
+    "padre": "model-apis",
+    "area": "ai",
+    "frase": "Cómo seguir funcionando cuando la API del modelo falla, tarda o te frena por exceso de uso",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "resilience-patterns",
+      "evals",
+      "llm-cost-latency"
+    ],
+    "revisado": "2026-11-27",
+    "alias": [
+      "Error 429",
+      "Backoff exponencial",
+      "Reintentos"
+    ]
+  },
+  {
+    "id": "embeddings",
+    "nombre": "Embeddings",
+    "tipo": "tema",
+    "padre": "ai-integration",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "semantic-hybrid-search",
+      "vector-databases",
+      "rag"
+    ]
+  },
+  {
+    "id": "vector-databases",
+    "nombre": "Vector Databases",
+    "tipo": "tema",
+    "padre": "ai-integration",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "embeddings"
+    ]
+  },
+  {
+    "id": "pgvector",
+    "nombre": "pgvector",
+    "tipo": "tema",
+    "padre": "vector-databases",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "postgresql"
+    ]
+  },
+  {
+    "id": "mcp",
+    "nombre": "Model Context Protocol (MCP)",
+    "tipo": "tema",
+    "padre": "ai-integration",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "mcp-java-sdk",
+      "tool-calling"
+    ]
+  },
+  {
+    "id": "ai-java-ecosystem",
+    "nombre": "Java Ecosystem",
+    "nombreEs": "Ecosistema Java",
+    "tipo": "bloque",
+    "padre": "ai-integration",
+    "area": "ai",
+    "frase": "Bibliotecas para que una aplicación de la JVM hable con modelos y servidores MCP.",
+    "estado": "publicado",
+    "volatil": true,
+    "revisado": "2026-11-07"
+  },
+  {
+    "id": "spring-ai",
+    "nombre": "Spring AI",
+    "tipo": "tema",
+    "padre": "ai-java-ecosystem",
+    "area": "ai",
+    "frase": "Modelos de lenguaje en aplicaciones Java con las piezas y convenciones de siempre.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "langchain4j",
+      "mcp-java-sdk",
+      "tool-calling",
+      "rag",
+      "structured-outputs"
+    ],
+    "revisado": "2026-11-07"
+  },
+  {
+    "id": "langchain4j",
+    "nombre": "LangChain4j",
+    "tipo": "tema",
+    "padre": "ai-java-ecosystem",
+    "area": "ai",
+    "frase": "Biblioteca Java para usar modelos de lenguaje con interfaces, herramientas y memoria",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "spring-ai",
+      "tool-calling",
+      "structured-outputs",
+      "quarkus"
+    ],
+    "revisado": "2026-11-27",
+    "alias": [
+      "AI Services",
+      "ChatModel",
+      "Quarkus LangChain4j"
+    ]
+  },
+  {
+    "id": "mcp-java-sdk",
+    "nombre": "MCP Java SDK",
+    "tipo": "tema",
+    "padre": "ai-java-ecosystem",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "mcp",
+      "spring-ai"
+    ]
+  },
+  {
+    "id": "llmops",
+    "nombre": "AI in Production (LLMOps)",
+    "nombreEs": "IA en producción (LLMOps)",
+    "tipo": "bloque",
+    "padre": "ai",
+    "area": "ai",
+    "frase": "Evaluar, trazar y vigilar coste y latencia de las funciones con modelos en vivo."
+  },
+  {
+    "id": "evals",
+    "nombre": "Evals & Golden Datasets",
+    "tipo": "tema",
+    "padre": "llmops",
+    "area": "ai",
+    "frase": "Casos de referencia para medir con números si una aplicación con IA hace bien su trabajo",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "sampling-parameters",
+      "model-evaluation-metrics",
+      "structured-outputs",
+      "rate-limits-retries-fallbacks"
+    ],
+    "revisado": "2026-11-27",
+    "alias": [
+      "Evaluaciones",
+      "Golden dataset",
+      "LLM como juez"
+    ]
+  },
+  {
+    "id": "llm-tracing",
+    "nombre": "Tracing & Observability",
+    "tipo": "tema",
+    "padre": "llmops",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "opentelemetry",
+      "distributed-tracing"
+    ]
+  },
+  {
+    "id": "llm-cost-latency",
+    "nombre": "Cost & Latency",
+    "tipo": "tema",
+    "padre": "llmops",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "model-selection",
+      "rate-limits-retries-fallbacks"
+    ]
+  },
+  {
+    "id": "ai-security-governance",
+    "nombre": "AI Security & Governance",
+    "nombreEs": "Seguridad y gobierno de la IA",
+    "tipo": "bloque",
+    "padre": "ai",
+    "area": "ai",
+    "frase": "Inyección de prompts, fugas de datos, guardarraíles y normativa europea sobre IA."
+  },
+  {
+    "id": "prompt-injection",
+    "nombre": "Prompt Injection",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "prompt-engineering"
+    ]
+  },
+  {
+    "id": "owasp-llm-top-10",
+    "nombre": "OWASP Top 10 for LLM Applications",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "owasp-top-10"
+    ]
+  },
+  {
+    "id": "sensitive-data-leakage",
+    "nombre": "Sensitive Data Leakage",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true
+  },
+  {
+    "id": "least-privilege-agents",
+    "nombre": "Least Privilege for Agents",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "authorization"
+    ]
+  },
+  {
+    "id": "guardrails",
+    "nombre": "Guardrails",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "responsible-ai"
+    ]
+  },
+  {
+    "id": "responsible-ai",
+    "nombre": "Responsible AI",
+    "nombreEs": "IA responsable",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "frase": "Sistemas de IA justos, veraces, seguros y explicables, con personas que los supervisan.",
+    "estado": "publicado",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "relacionados": [
+      "guardrails",
+      "eu-ai-act",
+      "hallucinations"
+    ],
+    "revisado": "2026-11-20",
+    "alias": [
+      "Responsible AI",
+      "Equidad",
+      "Explicabilidad",
+      "Model cards",
+      "Fichas de modelo",
+      "Sesgo"
+    ]
+  },
+  {
+    "id": "eu-ai-act",
+    "nombre": "EU AI Act",
+    "tipo": "tema",
+    "padre": "ai-security-governance",
+    "area": "ai",
+    "estado": "pendiente",
+    "evaluable": true,
+    "prioridad": 2,
+    "volatil": true,
+    "alias": [
+      "Reglamento europeo de IA"
+    ],
+    "relacionados": [
+      "responsible-ai"
+    ]
+  },
+  {
+    "id": "quarkus",
+    "nombre": "Quarkus",
+    "tipo": "tema",
+    "frase": "Framework Java para servicios que arrancan rápido y gastan poca memoria en contenedores",
+    "estado": "publicado",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "postgresql",
+    "nombre": "PostgreSQL",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "resilience-patterns",
+    "nombre": "Resilience Patterns",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "authorization",
+    "nombre": "Authorization",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "owasp-top-10",
+    "nombre": "OWASP Top 10",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "gdpr",
+    "nombre": "GDPR",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer",
+    "accesos": [
+      "ai-security-governance"
+    ]
+  },
+  {
+    "id": "aws-machine-learning",
+    "nombre": "Machine Learning",
+    "nombreEs": "Aprendizaje automático",
+    "tipo": "bloque",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "distributed-tracing",
+    "nombre": "Distributed Tracing",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "opentelemetry",
+    "nombre": "OpenTelemetry",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  },
+  {
+    "id": "caching",
+    "nombre": "Caching",
+    "tipo": "tema",
+    "estado": "pendiente",
+    "sitio": "tech-trainer"
+  }
+]

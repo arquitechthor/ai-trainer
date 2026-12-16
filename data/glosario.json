@@ -1,0 +1,482 @@
+{
+  "siglas": {
+    "EE": {
+      "en": "Enterprise Edition",
+      "es": "edición empresarial de Java (Java EE, hoy Jakarta EE)"
+    },
+    "IDE": {
+      "en": "Integrated Development Environment",
+      "es": "entorno de desarrollo: editor con compilador, depurador y ayudas (IntelliJ IDEA, Eclipse, VS Code)"
+    },
+    "CSV": {
+      "en": "Comma-Separated Values",
+      "es": "fichero de texto con una fila por línea y los valores separados por comas"
+    },
+    "BOM": {
+      "leer": "bom",
+      "en": "Bill of Materials",
+      "es": "lista de versiones de librerías que encajan entre sí; se importa para no fijar cada versión a mano"
+    },
+    "UCI": {
+      "en": "Universal Chess Interface",
+      "es": "protocolo de texto con el que un programa habla con un motor de ajedrez como Stockfish"
+    },
+    "NNUE": {
+      "en": "Efficiently Updatable Neural Network",
+      "es": "red neuronal pequeña que Stockfish usa para evaluar posiciones, pensada para ir rápida en CPU"
+    },
+    "IA": {
+      "en": "Artificial Intelligence",
+      "es": "inteligencia artificial",
+      "enlace": "artificial-intelligence"
+    },
+    "AI": {
+      "leer": "ei ai",
+      "en": "Artificial Intelligence",
+      "es": "inteligencia artificial",
+      "enlace": "artificial-intelligence"
+    },
+    "ML": {
+      "en": "Machine Learning",
+      "es": "aprendizaje automático: modelos que aprenden a partir de datos",
+      "enlace": "machine-learning"
+    },
+    "DL": {
+      "en": "Deep Learning",
+      "es": "aprendizaje profundo, con redes neuronales de muchas capas",
+      "enlace": "deep-learning"
+    },
+    "LLM": {
+      "en": "Large Language Model",
+      "es": "modelo de lenguaje grande, entrenado con enormes cantidades de texto",
+      "enlace": "llms"
+    },
+    "GenAI": {
+      "leer": "yen ei ai",
+      "en": "Generative AI",
+      "es": "IA generativa: crea contenido nuevo",
+      "enlace": "generative-ai"
+    },
+    "RAG": {
+      "leer": "rag",
+      "en": "Retrieval-Augmented Generation",
+      "es": "el modelo responde apoyándose en documentos que se recuperan antes",
+      "enlace": "rag"
+    },
+    "MCP": {
+      "en": "Model Context Protocol",
+      "es": "protocolo abierto para conectar modelos con herramientas y datos",
+      "enlace": "mcp"
+    },
+    "API": {
+      "en": "Application Programming Interface",
+      "es": "interfaz para que los programas se comuniquen"
+    },
+    "GPU": {
+      "en": "Graphics Processing Unit",
+      "es": "procesador gráfico; acelera el entrenamiento de redes neuronales"
+    },
+    "NLP": {
+      "en": "Natural Language Processing",
+      "es": "procesamiento del lenguaje natural: que las máquinas entiendan y produzcan lenguaje humano"
+    },
+    "BERT": {
+      "leer": "bert",
+      "en": "Bidirectional Encoder Representations from Transformers",
+      "es": "modelo de Google de 2018 que usa solo el codificador del Transformer; útil para clasificar y para embeddings"
+    },
+    "CNN": {
+      "en": "Convolutional Neural Network",
+      "es": "red neuronal convolucional, típica en visión por computador"
+    },
+    "RNN": {
+      "en": "Recurrent Neural Network",
+      "es": "red neuronal recurrente: procesa una secuencia paso a paso"
+    },
+    "RLHF": {
+      "en": "Reinforcement Learning from Human Feedback",
+      "es": "ajuste de un modelo con las preferencias de personas"
+    },
+    "GPT": {
+      "en": "Generative Pre-trained Transformer",
+      "es": "familia de modelos de OpenAI; el nombre describe su arquitectura"
+    },
+    "JSON": {
+      "leer": "yéison",
+      "en": "JavaScript Object Notation",
+      "es": "formato de datos en texto"
+    },
+    "OCDE": {
+      "es": "Organización para la Cooperación y el Desarrollo Económicos"
+    },
+    "JVM": {
+      "en": "Java Virtual Machine",
+      "es": "máquina virtual de Java: ejecuta el código compilado de Java, Kotlin o Scala"
+    },
+    "SDK": {
+      "en": "Software Development Kit",
+      "es": "kit de desarrollo: bibliotecas y herramientas para programar contra una plataforma o protocolo"
+    },
+    "ETL": {
+      "en": "Extract, Transform, Load",
+      "es": "extraer datos de una fuente, transformarlos y cargarlos en otro sitio"
+    },
+    "HTTP": {
+      "en": "Hypertext Transfer Protocol",
+      "es": "protocolo de petición y respuesta de la web y de la mayoría de API"
+    },
+    "JPA": {
+      "en": "Jakarta Persistence API",
+      "es": "estándar de Java para guardar objetos en bases relacionales (ORM)"
+    },
+    "SQL": {
+      "en": "Structured Query Language",
+      "es": "lenguaje estándar para consultar y modificar bases de datos relacionales"
+    },
+    "AWS": {
+      "en": "Amazon Web Services",
+      "es": "la nube de Amazon"
+    },
+    "AUC": {
+      "en": "Area Under the Curve",
+      "es": "área bajo la curva ROC: lo bien que un clasificador separa las dos clases en todos los umbrales",
+      "enlace": "model-evaluation-metrics"
+    },
+    "BLEU": {
+      "leer": "blu",
+      "en": "Bilingual Evaluation Understudy",
+      "es": "métrica que compara una traducción automática con traducciones de referencia, palabra a palabra",
+      "enlace": "model-evaluation-metrics"
+    },
+    "FM": {
+      "en": "Foundation Model",
+      "es": "modelo fundacional: modelo grande entrenado con datos generales que sirve de base para muchas tareas"
+    },
+    "LoRA": {
+      "leer": "lora",
+      "en": "Low-Rank Adaptation",
+      "es": "forma barata de fine-tuning que entrena unas matrices pequeñas añadidas y deja el modelo original congelado",
+      "enlace": "fine-tuning"
+    },
+    "MAE": {
+      "en": "Mean Absolute Error",
+      "es": "error absoluto medio: cuánto se equivoca de media un modelo que predice números",
+      "enlace": "model-evaluation-metrics"
+    },
+    "OWASP": {
+      "leer": "ouasp",
+      "en": "Open Worldwide Application Security Project",
+      "es": "fundación abierta que publica guías y listas de riesgos de seguridad de aplicaciones",
+      "enlace": "owasp-top-10"
+    },
+    "PEFT": {
+      "en": "Parameter-Efficient Fine-Tuning",
+      "es": "fine-tuning que solo entrena unas pocas piezas añadidas al modelo, no todos sus pesos",
+      "enlace": "fine-tuning"
+    },
+    "RMSE": {
+      "en": "Root Mean Square Error",
+      "es": "raíz del error cuadrático medio: error medio de una predicción numérica que castiga más los errores grandes",
+      "enlace": "model-evaluation-metrics"
+    },
+    "ROI": {
+      "en": "Return on Investment",
+      "es": "retorno de la inversión: lo que se gana en relación con lo que se ha invertido"
+    },
+    "ROUGE": {
+      "leer": "ruch",
+      "en": "Recall-Oriented Understudy for Gisting Evaluation",
+      "es": "métrica que mide cuánto de un resumen de referencia aparece en el resumen generado",
+      "enlace": "model-evaluation-metrics"
+    }
+  },
+  "conceptos": [
+    {
+      "id": "modelo",
+      "termino": "Modelo",
+      "en": "Model",
+      "definicion": "Programa cuyo comportamiento no se escribe regla a regla, sino que se ajusta con datos durante el entrenamiento. Ya entrenado, recibe una entrada y devuelve una salida: una predicción, una categoría o un texto. En IA generativa, «el modelo» suele ser el LLM que responde.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "llms"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Machine Learning Crash Course (Google for Developers)",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        }
+      ]
+    },
+    {
+      "id": "ia-agentica",
+      "termino": "IA agéntica",
+      "en": "Agentic AI",
+      "definicion": "Forma de usar la IA en la que el sistema no se limita a contestar: persigue un objetivo con cierta autonomía, planifica pasos, usa herramientas, mira el resultado y corrige el rumbo. Es el enfoque; los agentes son las piezas que lo llevan a cabo.",
+      "tema": "ai-agents",
+      "relacionados": [
+        "generative-ai"
+      ],
+      "fuentes": [
+        {
+          "titulo": "What is Agentic AI? (IBM)",
+          "url": "https://www.ibm.com/think/topics/agentic-ai"
+        }
+      ]
+    },
+    {
+      "id": "herramienta",
+      "termino": "Herramienta",
+      "en": "Tool",
+      "definicion": "Función externa que un modelo puede pedir que se ejecute (buscar en la web, consultar una base de datos, llamar a una API), descrita con un nombre, una explicación y un esquema de parámetros. El modelo no la ejecuta: devuelve la petición y la aplicación la ejecuta y le pasa el resultado.",
+      "tema": "tool-calling",
+      "relacionados": [
+        "ai-agents",
+        "mcp"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Tool use with Claude (documentación de Anthropic)",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        }
+      ]
+    },
+    {
+      "id": "orquestacion",
+      "termino": "Orquestación",
+      "en": "Orchestration",
+      "definicion": "Coordinación de varios pasos, modelos o agentes para completar una tarea: qué se hace, en qué orden, qué va en paralelo y quién decide. Puede estar fijada en el código (un flujo de trabajo) o decidirla un modelo orquestador que reparte el trabajo y junta los resultados.",
+      "tema": "multi-agent-orchestration",
+      "relacionados": [
+        "ai-agents"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Building effective agents (Anthropic)",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        }
+      ]
+    },
+    {
+      "id": "parametros",
+      "termino": "Parámetros (e hiperparámetros)",
+      "en": "Parameters / hyperparameters",
+      "definicion": "Los parámetros son los números internos de un modelo (pesos y sesgos) que el entrenamiento ajusta solo; un LLM tiene miles de millones y su tamaño se mide por ellos. Los hiperparámetros son los valores que decide la persona antes de entrenar (tasa de aprendizaje, tamaño de lote, número de épocas, número de capas). Ojo: la temperatura o el top-p de un LLM se llaman «parámetros de muestreo», pero no son parámetros del modelo: se eligen en cada petición.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "deep-learning",
+        "llms",
+        "sampling-parameters"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Linear regression: Hyperparameters (Google ML Crash Course)",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+        }
+      ]
+    },
+    {
+      "id": "temperatura",
+      "termino": "Temperatura",
+      "en": "Temperature",
+      "definicion": "Ajuste que se elige en cada petición a un modelo generativo y decide cuánto se arriesga al escoger la siguiente palabra (token). Con temperatura baja casi siempre elige la opción más probable: respuestas más previsibles y repetibles, útiles para extraer datos o clasificar. Con temperatura alta da más oportunidades a opciones menos probables: respuestas más variadas, útiles para ideas o textos creativos, pero también más propensas a errores. No es un parámetro del modelo: no se aprende ni cambia el modelo, solo cómo se elige lo que genera.",
+      "tema": "sampling-parameters",
+      "relacionados": [
+        "llms",
+        "generative-ai"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Machine Learning Glossary: temperature (Google)",
+          "url": "https://developers.google.com/machine-learning/glossary#temperature"
+        }
+      ]
+    },
+    {
+      "id": "token",
+      "termino": "Token",
+      "en": "Token",
+      "definicion": "La unidad de texto con la que trabaja un LLM: una palabra corta, un trozo de una palabra larga o un signo de puntuación. El modelo lee el texto partido en tokens y genera su respuesta de token en token. Los precios y los límites (ventana de contexto, longitud máxima de la respuesta) se cuentan en tokens, no en palabras; en español, una palabra suele ocupar uno o dos tokens.",
+      "tema": "tokens-context-window",
+      "relacionados": [
+        "llms",
+        "sampling-parameters"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Machine Learning Glossary: token (Google)",
+          "url": "https://developers.google.com/machine-learning/glossary#token"
+        }
+      ]
+    },
+    {
+      "id": "top-p",
+      "termino": "Top-p (muestreo de núcleo)",
+      "en": "Top-p / nucleus sampling",
+      "definicion": "Ajuste que se elige en cada petición a un modelo generativo y recorta la lista de candidatos antes de sortear la siguiente palabra (token): ordena los candidatos de más a menos probable y se queda con los primeros hasta que sus probabilidades suman p. Con top-p = 0,9 se descarta la «cola» de opciones raras que juntas solo suman el 10 %. Es una alternativa a la temperatura; lo habitual es tocar una de las dos, no ambas.",
+      "tema": "sampling-parameters",
+      "relacionados": [
+        "llms"
+      ],
+      "fuentes": [
+        {
+          "titulo": "The Curious Case of Neural Text Degeneration (Holtzman et al., 2019)",
+          "url": "https://arxiv.org/abs/1904.09751"
+        }
+      ]
+    },
+    {
+      "id": "arquitectura-modelo",
+      "termino": "Arquitectura (estructura) de un modelo",
+      "en": "Model architecture",
+      "definicion": "La forma del modelo, que decide la persona antes de entrenar: qué tipo de red es (CNN, RNN, Transformer), cuántas capas tiene, de qué tamaño y cómo se conectan. La estructura fija dónde están los parámetros; el entrenamiento solo cambia sus valores. Dos modelos con la misma arquitectura y distintos parámetros se comportan distinto.",
+      "tema": "deep-learning",
+      "relacionados": [
+        "machine-learning",
+        "llms"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Dive into Deep Learning",
+          "url": "https://d2l.ai/"
+        }
+      ]
+    },
+    {
+      "id": "datos-estructurados",
+      "termino": "Datos estructurados y no estructurados",
+      "en": "Structured / unstructured data",
+      "definicion": "Los datos estructurados siguen un esquema fijo de filas y columnas (una tabla de clientes, un registro de pedidos) y se tratan bien con SQL y con ML clásico. Los no estructurados no tienen ese esquema (texto libre, correos, imágenes, audio, vídeo) y son el terreno del deep learning, del NLP y de la IA generativa.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "deep-learning",
+        "generative-ai"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Structured vs. unstructured data (IBM)",
+          "url": "https://www.ibm.com/think/topics/structured-vs-unstructured-data"
+        }
+      ]
+    },
+    {
+      "id": "regresion",
+      "termino": "Regresión",
+      "en": "Regression",
+      "definicion": "Problema de aprendizaje supervisado en el que el modelo predice un número (un precio, una temperatura, los días hasta una baja), frente a la clasificación, que predice una categoría. La regresión lineal, la más simple, ajusta una recta: un peso por característica más un sesgo. No confundir con las «pruebas de regresión» del testing, que comprueban que lo que funcionaba sigue funcionando.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "deep-learning"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Linear regression (Google ML Crash Course)",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+        }
+      ]
+    },
+    {
+      "id": "sesgo",
+      "termino": "Sesgo",
+      "en": "Bias",
+      "definicion": "Tiene tres sentidos en IA. (1) Sesgo del modelo: error sistemático por suposiciones demasiado simples; un modelo con sesgo alto falla incluso con sus datos de entrenamiento (subajuste). (2) Término de sesgo: el número que se suma en una neurona o en una regresión lineal, como la ordenada en el origen de una recta; es un parámetro más. (3) Sesgo ético o social: favorecer o perjudicar a grupos de personas, casi siempre porque los datos de entrenamiento ya lo hacían.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "deep-learning",
+        "artificial-intelligence"
+      ],
+      "fuentes": [
+        {
+          "titulo": "What is bias-variance tradeoff? (IBM)",
+          "url": "https://www.ibm.com/think/topics/bias-variance-tradeoff"
+        },
+        {
+          "titulo": "Machine Learning Glossary (Google)",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ]
+    },
+    {
+      "id": "varianza",
+      "termino": "Varianza",
+      "en": "Variance",
+      "definicion": "Cuánto cambian las predicciones de un modelo si se entrena con otra muestra de datos. Un modelo con varianza alta se aprende el ruido de sus ejemplos: acierta mucho en entrenamiento y falla con datos nuevos (sobreajuste). Bajar el sesgo suele subir la varianza y al revés: es el equilibrio sesgo-varianza.",
+      "tema": "machine-learning",
+      "relacionados": [
+        "deep-learning"
+      ],
+      "fuentes": [
+        {
+          "titulo": "What is bias-variance tradeoff? (IBM)",
+          "url": "https://www.ibm.com/think/topics/bias-variance-tradeoff"
+        },
+        {
+          "titulo": "Overfitting (Google ML Crash Course)",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+        }
+      ]
+    },
+    {
+      "id": "pln",
+      "termino": "Procesamiento del lenguaje natural",
+      "en": "Natural Language Processing (NLP)",
+      "definicion": "Rama de la IA que trata de que las máquinas entiendan y produzcan lenguaje humano, escrito o hablado: clasificar textos, detectar nombres propios, analizar el sentimiento, traducir, resumir o responder preguntas. Pasó de reglas escritas a mano a modelos estadísticos, después a redes neuronales y hoy a los LLM basados en el Transformer, que resuelven casi todas esas tareas con un mismo modelo.",
+      "tema": "llms",
+      "relacionados": [
+        "deep-learning",
+        "artificial-intelligence"
+      ],
+      "fuentes": [
+        {
+          "titulo": "What is natural language processing (NLP)? (IBM)",
+          "url": "https://www.ibm.com/think/topics/natural-language-processing"
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "termino": "Transformer",
+      "en": "Transformer",
+      "definicion": "Arquitectura de red neuronal presentada en 2017 en la que cada token «mira» a todos los demás de la secuencia con el mecanismo de autoatención y decide cuáles le importan. Procesa toda la secuencia a la vez (en paralelo), lo que permitió entrenar modelos enormes. Es la base de casi todos los LLM: GPT usa la parte decodificadora (genera texto token a token) y BERT la codificadora (entiende y representa texto).",
+      "tema": "deep-learning",
+      "relacionados": [
+        "llms",
+        "generative-ai"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Attention Is All You Need (Vaswani et al., 2017)",
+          "url": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "titulo": "What is a transformer model? (IBM)",
+          "url": "https://www.ibm.com/think/topics/transformer-model"
+        }
+      ]
+    },
+    {
+      "id": "sistema-1-sistema-2",
+      "termino": "Sistema 1 y Sistema 2",
+      "en": "System 1 / System 2 thinking",
+      "definicion": "Dos modos de pensar descritos por el psicólogo Daniel Kahneman: el Sistema 1 es rápido, automático e intuitivo; el Sistema 2, lento, deliberado y costoso. En IA se usa como analogía: un LLM clásico responde «en modo Sistema 1», token a token y sin pararse a pensar, mientras que un modelo de razonamiento se acerca al Sistema 2, porque genera primero una cadena de pasos intermedios y gasta más cómputo antes de dar la respuesta.",
+      "tema": "reasoning-models",
+      "relacionados": [
+        "llms",
+        "model-selection"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Thinking, Fast and Slow (Daniel Kahneman, 2011)",
+          "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+        },
+        {
+          "titulo": "Reasoning models (documentación de OpenAI)",
+          "url": "https://developers.openai.com/api/docs/guides/reasoning"
+        },
+        {
+          "titulo": "Building with extended thinking (documentación de Anthropic)",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "aviso": "Los dominios y pesos de las certificaciones de Anthropic salen de guías de estudio publicadas en diciembre de 2026 (versión 1.1 de las guías de examen); compruébalos siempre en la guía oficial antes de presentarte.",
+  "certificaciones": [
+    {
+      "codigo": "AIF-C01",
+      "emisor": "AWS",
+      "nombre": "AWS Certified AI Practitioner",
+      "nombreCorto": "AI Practitioner",
+      "nivel": "Foundational",
+      "descripcion": "Conceptos de IA, aprendizaje automático e IA generativa, cómo se aplican con los servicios de AWS y cómo usarlos de forma responsable y segura, sin necesidad de construir modelos.",
+      "guia": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "examen": {
+        "preguntas": 65,
+        "minutos": 90,
+        "aprobado": "700/1000"
+      },
+      "nota": "Los servicios de AWS de esta certificación (Bedrock, SageMaker AI…) están en AWS Trainer, que tiene su propio simulacro con estas preguntas y las suyas.",
+      "enlaceExtra": {
+        "texto": "Simulacro AIF-C01 en AWS Trainer",
+        "url": "../aws-trainer/simulacro.html?cert=AIF-C01"
+      },
+      "dominios": [
+        {
+          "nombre": "Fundamentos de IA y ML",
+          "en": "Fundamentals of AI and ML",
+          "peso": 20,
+          "temas": [
+            "artificial-intelligence",
+            "machine-learning",
+            "deep-learning",
+            "model-evaluation-metrics"
+          ]
+        },
+        {
+          "nombre": "Fundamentos de IA generativa",
+          "en": "Fundamentals of GenAI",
+          "peso": 24,
+          "temas": [
+            "generative-ai",
+            "llms",
+            "tokens-context-window",
+            "sampling-parameters",
+            "hallucinations",
+            "reasoning-models",
+            "inference-vs-training"
+          ]
+        },
+        {
+          "nombre": "Aplicaciones de los modelos fundacionales",
+          "en": "Applications of Foundation Models",
+          "peso": 28,
+          "temas": [
+            "prompt-engineering",
+            "rag",
+            "fine-tuning",
+            "model-selection",
+            "ai-agents",
+            "embeddings",
+            "vector-databases"
+          ]
+        },
+        {
+          "nombre": "Directrices para una IA responsable",
+          "en": "Guidelines for Responsible AI",
+          "peso": 14,
+          "temas": [
+            "responsible-ai",
+            "hallucinations"
+          ]
+        },
+        {
+          "nombre": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+          "en": "Security, Compliance, and Governance for AI Solutions",
+          "peso": 14,
+          "temas": [
+            "prompt-injection",
+            "sensitive-data-leakage",
+            "guardrails",
+            "eu-ai-act",
+            "owasp-llm-top-10"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCAO-F",
+      "emisor": "Anthropic",
+      "nombre": "Claude Certified Associate – Foundations",
+      "nombreCorto": "Associate – Foundations",
+      "nivel": "Foundations",
+      "descripcion": "Usar Claude bien en el trabajo diario sin programar: definir tareas y prompts, revisar lo que devuelve, elegir modelo y contexto, integrarlo en flujos de trabajo y usarlo de forma responsable.",
+      "examen": {
+        "preguntas": 60,
+        "minutos": 120
+      },
+      "dominios": [
+        {
+          "nombre": "Definición de tareas y prompts",
+          "en": "Task Definition and Prompting",
+          "peso": 15,
+          "temas": [
+            "prompt-engineering",
+            "system-prompt",
+            "few-shot-prompting"
+          ]
+        },
+        {
+          "nombre": "Evaluación y control de calidad de la salida",
+          "en": "Output Evaluation and Quality Control",
+          "peso": 20,
+          "temas": [
+            "hallucinations",
+            "evals",
+            "reviewing-ai-generated-code",
+            "model-evaluation-metrics"
+          ]
+        },
+        {
+          "nombre": "Elección de capacidades, modelo y contexto",
+          "en": "Capability, Model, and Context Selection",
+          "peso": 15,
+          "temas": [
+            "model-selection",
+            "tokens-context-window",
+            "reasoning-models",
+            "context-engineering",
+            "llms"
+          ]
+        },
+        {
+          "nombre": "Diseño e integración de flujos de trabajo",
+          "en": "Workflow Design and Integration",
+          "peso": 18,
+          "temas": [
+            "ai-agents",
+            "human-in-the-loop",
+            "ai-coding-assistants",
+            "rag"
+          ]
+        },
+        {
+          "nombre": "Configuración y gestión del conocimiento",
+          "en": "Configuration and Knowledge Management",
+          "peso": 15,
+          "temas": [
+            "project-context-files",
+            "skills-subagents",
+            "mcp",
+            "rag"
+          ]
+        },
+        {
+          "nombre": "Uso responsable, protección de datos y gobernanza",
+          "en": "Responsible Use, Data Protection, and Governance",
+          "peso": 17,
+          "temas": [
+            "responsible-ai",
+            "sensitive-data-leakage",
+            "guardrails",
+            "eu-ai-act"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCDV-F",
+      "emisor": "Anthropic",
+      "nombre": "Claude Certified Developer – Foundations",
+      "nombreCorto": "Developer – Foundations",
+      "nivel": "Foundations",
+      "descripcion": "Construir aplicaciones con la API de Claude: integración, agentes, herramientas y MCP, ingeniería de prompts y de contexto, elección y optimización del modelo, pruebas y seguridad.",
+      "examen": {
+        "preguntas": 70,
+        "minutos": 120
+      },
+      "dominios": [
+        {
+          "nombre": "Agentes y flujos de trabajo",
+          "en": "Agents and Workflows",
+          "peso": 17,
+          "temas": [
+            "ai-agents",
+            "agent-loop",
+            "agent-memory",
+            "multi-agent-orchestration",
+            "human-in-the-loop"
+          ]
+        },
+        {
+          "nombre": "Aplicaciones e integración",
+          "en": "Applications and Integration",
+          "peso": 20,
+          "temas": [
+            "model-apis",
+            "structured-outputs",
+            "streaming",
+            "rate-limits-retries-fallbacks",
+            "embeddings",
+            "vector-databases",
+            "rag"
+          ]
+        },
+        {
+          "nombre": "Claude Code",
+          "en": "Claude Code",
+          "peso": 8,
+          "temas": [
+            "ai-coding-assistants",
+            "agentic-development",
+            "project-context-files",
+            "skills-subagents"
+          ]
+        },
+        {
+          "nombre": "Evaluación, pruebas y depuración",
+          "en": "Eval, Testing, and Debugging",
+          "peso": 10,
+          "temas": [
+            "evals",
+            "llm-tracing",
+            "ai-powered-testing"
+          ]
+        },
+        {
+          "nombre": "Elección y optimización del modelo",
+          "en": "Model Selection and Optimization",
+          "peso": 12,
+          "temas": [
+            "model-selection",
+            "reasoning-models",
+            "prompt-caching",
+            "llm-cost-latency",
+            "tokens-context-window"
+          ]
+        },
+        {
+          "nombre": "Ingeniería de prompts y de contexto",
+          "en": "Prompt and Context Engineering",
+          "peso": 15,
+          "temas": [
+            "prompt-engineering",
+            "system-prompt",
+            "few-shot-prompting",
+            "context-engineering",
+            "sampling-parameters"
+          ]
+        },
+        {
+          "nombre": "Seguridad",
+          "en": "Security and Safety",
+          "peso": 8,
+          "temas": [
+            "prompt-injection",
+            "least-privilege-agents",
+            "guardrails",
+            "owasp-llm-top-10",
+            "sensitive-data-leakage"
+          ]
+        },
+        {
+          "nombre": "Herramientas y MCP",
+          "en": "Tools and MCP",
+          "peso": 10,
+          "temas": [
+            "tool-calling",
+            "mcp",
+            "mcp-java-sdk"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "CCAR-F",
+      "emisor": "Anthropic",
+      "nombre": "Claude Certified Architect – Foundations",
+      "nombreCorto": "Architect – Foundations",
+      "nivel": "Foundations",
+      "descripcion": "Diseñar sistemas con Claude: arquitectura y orquestación de agentes, configuración de Claude Code, prompts y salida estructurada, diseño de herramientas con MCP y gestión del contexto.",
+      "examen": {
+        "preguntas": 60,
+        "minutos": 120,
+        "aprobado": "720/1000"
+      },
+      "dominios": [
+        {
+          "nombre": "Arquitectura y orquestación de agentes",
+          "en": "Agentic Architecture & Orchestration",
+          "peso": 27,
+          "temas": [
+            "ai-agents",
+            "agent-loop",
+            "multi-agent-orchestration",
+            "human-in-the-loop",
+            "agent-memory",
+            "guardrails"
+          ]
+        },
+        {
+          "nombre": "Configuración y flujos de Claude Code",
+          "en": "Claude Code Configuration & Workflows",
+          "peso": 20,
+          "temas": [
+            "agentic-development",
+            "project-context-files",
+            "skills-subagents",
+            "spec-driven-development",
+            "ai-coding-assistants"
+          ]
+        },
+        {
+          "nombre": "Ingeniería de prompts y salida estructurada",
+          "en": "Prompt Engineering & Structured Output",
+          "peso": 20,
+          "temas": [
+            "prompt-engineering",
+            "system-prompt",
+            "few-shot-prompting",
+            "structured-outputs"
+          ]
+        },
+        {
+          "nombre": "Diseño de herramientas e integración con MCP",
+          "en": "Tool Design & MCP Integration",
+          "peso": 18,
+          "temas": [
+            "tool-calling",
+            "mcp"
+          ]
+        },
+        {
+          "nombre": "Gestión del contexto y fiabilidad",
+          "en": "Context Management & Reliability",
+          "peso": 15,
+          "temas": [
+            "context-engineering",
+            "tokens-context-window",
+            "prompt-caching",
+            "rate-limits-retries-fallbacks",
+            "hallucinations"
+          ]
+        }
+      ]
+    }
+  ]
+}
