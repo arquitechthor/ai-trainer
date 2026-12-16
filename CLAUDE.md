@@ -32,11 +32,34 @@ What differs here:
   Topics of Tech Trainer related to these (relacionados, or with an acceso into this tree, like `gdpr`) are loose
   nodes without `padre` and with `"sitio": "tech-trainer"`.
 
+## Progress requires the Kopi account (shared `assets/cuenta.js`)
+
+Since 2026-12-16 **all progress and every evaluation require the user's Kopi account** (user's decision): without a
+session — or with an account still pending admin approval — everything can be read, but quizzes, exercises,
+simulacros, practice, games, queue, "read" marks and self-assessment show the "Entra con tu cuenta Kopi" notice
+instead. Progress is **not** stored in the browser any more: `assets/cuenta.js` loads it from the account into
+memory (`GET /study/{site}/progress`) and saves every change straight to it (`PUT`, grouping changes ~0.8 s apart,
+`keepalive` on `pagehide`; the server merges per key, newest wins). Old local progress keys are deleted on load
+(discarded on purpose). Only device preferences (voice, map view, game settings…) stay in `localStorage`.
+
+- `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site** (aws-trainer, tech-trainer,
+  ai-trainer, english-trainer, italian-trainer): never edit them in one repo only. A site only declares
+  `window.KOPI_SITIO` (`site` id in the API, `nombre`, `claves` = API name → key the site asks for, optional `ajenas`
+  read-only keys of another site, `clavesAntiguas` to delete, `eventoSincronizado`) **before** loading `cuenta.js`.
+- API of `window.KopiCuenta` (alias `SpiderCuenta`): `listo` (promise: progress loaded or no session), `puede()`,
+  `leer(clave)`, `escribir(clave, valor)`, `aviso(que)` (HTML of the notice), `cargar()`, `entrar()`, `salir()`,
+  `borrarRemoto()`, `alCambiar(fn)`. The site's data loader awaits `listo` inside its `cargar()`, so anything
+  rendered after it reads the account's progress synchronously.
+- A new study site needs: its id added to `STUDY_SITES` of the three `kopi-study` Lambdas and its `cuenta.html`
+  to the callback/logout URLs of the Cognito App Client `kopi-study-client` (see
+  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`), then copy both files and declare
+  `KOPI_SITIO`. Policy "Progreso solo con cuenta Kopi" in `../kopi-docs/politicas.md`.
+
 ## Sibling sites and shared data
 
-- **Same storage as Tech Trainer**: keys `spider.*` (progreso, leidas, cola, evaluaciones…) and the Kopi account
-  (`assets/cuenta.js`, same `SITIO` block with `site: 'tech-spider'`, only `nombre` differs). Progress made in one
-  site shows in the other. Never rename those keys.
+- **Same progress as Tech Trainer**: same Kopi site id (`tech-spider`) and keys `spider.*` in `KOPI_SITIO`
+  (`datos.js`); progress made in one site shows in the other. Never rename them. `practica.js` and the shared
+  ficha code check `D.puede()` (see "Progress requires the Kopi account").
 - `"sitio"` on a node (`SpiderDatos.prefijoSitio/nombreSitio`): its ficha and questions live in the sibling
   (`../tech-trainer/` here; `../ai-trainer/` from Tech Trainer). `urlFicha()` and `quiz.js` use it.
 - Tech Trainer keeps the `ai` area in its map with `"sitio": "ai-trainer"` on every node, rebuilt by

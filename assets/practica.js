@@ -39,6 +39,11 @@
     cab.insertAdjacentHTML('beforeend', '<p>Elige una certificación en <a href="index.html#certificaciones">Certificaciones</a>.</p>');
     return;
   }
+  // Practicar es evaluarse: exige la cuenta Kopi.
+  if (!D.puede()) {
+    cont.innerHTML = D.avisoCuenta('practicar y guardar tu progreso');
+    if (window.KopiCuenta) window.KopiCuenta.alCambiar(() => { if (D.puede()) location.reload(); });
+  }
   document.title = `Practicar ${cert.codigo} — AI Trainer`;
   cab.querySelector('h1').innerHTML = `Practicar <span class="gradient-text">${esc(cert.codigo)}</span>`;
   cab.insertAdjacentHTML('beforeend', `<p class="ficha-frase">${esc(cert.nombre)} (${esc(cert.emisor)})</p>
@@ -180,6 +185,7 @@
     pintarResumen();
   });
 
+  if (!D.puede()) { opciones.hidden = true; }
   document.getElementById('p-empezar').addEventListener('click', nueva);
-  nueva();
+  if (D.puede()) nueva();
 })();
