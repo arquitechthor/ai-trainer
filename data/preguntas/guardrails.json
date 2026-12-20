@@ -1,0 +1,187 @@
+[
+ {
+  "id": "guardrails-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un banco no quiere que su asistente dé consejos de inversión, aunque se pidan con otras palabras. ¿Qué política de Bedrock Guardrails usa?",
+  "opciones": [
+   "Filtros de palabras.",
+   "Temas denegados.",
+   "Filtros de información sensible.",
+   "Comprobación de fundamentación."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los temas denegados se describen en lenguaje natural y detectan el tema aunque cambien las palabras. Un filtro de palabras solo bloquea términos exactos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+  ]
+ },
+ {
+  "id": "guardrails-002",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "En una aplicación RAG, ¿qué política de Bedrock Guardrails bloquea respuestas que no se apoyan en los documentos recuperados?",
+  "opciones": [
+   "Filtros de contenido para violencia.",
+   "Filtros de palabras personalizados.",
+   "Filtros de ataques de prompt.",
+   "Comprobación de fundamentación contextual."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La comprobación de fundamentación contextual puntúa si la respuesta se basa en las fuentes y si es relevante, y bloquea las que no llegan al umbral.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+  ]
+ },
+ {
+  "id": "guardrails-003",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Dónde actúan los guardrails de Amazon Bedrock?",
+  "opciones": [
+   "Solo sobre los datos de entrenamiento.",
+   "Sobre los pesos del modelo, modificándolos.",
+   "Sobre la entrada del usuario y la salida del modelo.",
+   "Solo sobre la facturación del servicio."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un guardrail evalúa tanto el prompt de entrada como la respuesta del modelo, sin cambiar el modelo en sí.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+  ]
+ },
+ {
+  "id": "guardrails-004",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una empresa usa un modelo alojado fuera de Bedrock y quiere aplicar el mismo guardrail que en sus otras aplicaciones. ¿Qué puede usar?",
+  "opciones": [
+   "La inferencia por lotes.",
+   "Provisioned Throughput.",
+   "Una Knowledge Base vacía.",
+   "La API ApplyGuardrail."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "ApplyGuardrail evalúa cualquier texto contra un guardrail sin invocar un modelo de Bedrock, así que sirve para modelos alojados en otro sitio.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+  ]
+ },
+ {
+  "id": "guardrails-005",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué dos riesgos cubren directamente las políticas de Bedrock Guardrails? (Elige 2)",
+  "opciones": [
+   "Respuestas con insultos o contenido violento.",
+   "Latencia alta en las horas punta.",
+   "Datos personales en las respuestas.",
+   "Costes elevados por tokens de salida."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "Los filtros de contenido cubren el contenido dañino y los de información sensible, la PII. La latencia y el coste no son problemas que resuelva un guardrail.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+  ]
+ },
+ {
+  "id": "guardrails-006",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué recibe el usuario cuando un guardrail bloquea una respuesta?",
+  "opciones": [
+   "Un error técnico con el código del modelo.",
+   "La respuesta original con una advertencia.",
+   "Un mensaje de bloqueo configurable.",
+   "Nada: la conversación se cierra sin aviso."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Al crear el guardrail se definen los mensajes que se muestran cuando se bloquea una entrada o una salida.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html"
+  ]
+ },
+ {
+  "id": "guardrails-007",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Tras activar todos los filtros al nivel máximo, el asistente rechaza muchas preguntas legítimas. ¿Qué ocurre?",
+  "opciones": [
+   "Hay demasiados falsos positivos: ajusta la sensibilidad.",
+   "El modelo ha olvidado parte de su entrenamiento.",
+   "La ventana de contexto se ha quedado pequeña.",
+   "El guardrail ha modificado los pesos del modelo."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un filtro demasiado estricto bloquea contenido inocente (falsos positivos). La sensibilidad se ajusta probando con casos reales.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-filters.html"
+  ]
+ },
+ {
+  "id": "guardrails-008",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué ventaja tiene un guardrail frente a poner las normas solo en el prompt de sistema?",
+  "opciones": [
+   "Hace que el modelo responda más rápido.",
+   "Se aplica fuera del modelo y no depende de que obedezca.",
+   "Reduce el número de tokens de cada respuesta.",
+   "Permite entrenar el modelo con menos datos."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las instrucciones del prompt pueden ser ignoradas o manipuladas; el guardrail es un control independiente que revisa la entrada y la salida.",
+  "fuentes": [
+   "https://aws.amazon.com/bedrock/guardrails/"
+  ]
+ }
+]

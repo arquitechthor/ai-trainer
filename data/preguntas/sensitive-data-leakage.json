@@ -1,0 +1,187 @@
+[
+ {
+  "id": "sensitive-data-leakage-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una empresa va a ajustar un modelo con miles de conversaciones de clientes. ¿Qué debería hacer primero para reducir el riesgo de fuga?",
+  "opciones": [
+   "Aumentar el número de épocas de entrenamiento.",
+   "Detectar y anonimizar los datos personales.",
+   "Elegir un modelo con una ventana de contexto mayor.",
+   "Subir la temperatura del modelo resultante."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Un modelo puede memorizar datos del entrenamiento. Detectar y anonimizar la PII antes de entrenar evita que pueda repetirla después.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-002",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué servicio de AWS descubre automáticamente datos sensibles guardados en buckets de Amazon S3?",
+  "opciones": [
+   "Amazon Macie.",
+   "Amazon Inspector.",
+   "AWS Shield.",
+   "Amazon Polly."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Macie usa aprendizaje automático para descubrir y clasificar datos sensibles en S3. Inspector analiza vulnerabilidades, Shield protege frente a DDoS y Polly convierte texto en voz.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-003",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un chatbot construido con Amazon Bedrock no debe mostrar nunca números de tarjeta en sus respuestas. ¿Qué funcionalidad lo consigue sin cambiar el modelo?",
+  "opciones": [
+   "Un filtro de información sensible de Guardrails.",
+   "Provisioned Throughput con más capacidad.",
+   "Un ajuste fino con respuestas sin tarjetas.",
+   "Una Knowledge Base con más documentos."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los filtros de información sensible de Bedrock Guardrails detectan PII como números de tarjeta y la bloquean o enmascaran en la entrada y en la salida.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-004",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué hace Amazon Bedrock con los prompts y respuestas de sus clientes?",
+  "opciones": [
+   "Los usa para mejorar los modelos base que ofrece AWS.",
+   "Los comparte con el proveedor de cada modelo usado.",
+   "Los publica de forma anónima para la investigación.",
+   "No los usa para entrenar ni los comparte con los proveedores."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Según la documentación de AWS, Bedrock no usa prompts ni respuestas para entrenar modelos ni los distribuye a terceros, incluidos los proveedores de modelos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-005",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué dos medidas protegen los datos que viajan entre una aplicación y Amazon Bedrock? (Elige 2)",
+  "opciones": [
+   "Llamar a Bedrock a través de AWS PrivateLink.",
+   "Usar un modelo con más parámetros.",
+   "Cifrar con claves de AWS KMS.",
+   "Aumentar la longitud máxima de la salida."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "PrivateLink mantiene el tráfico dentro de la red de AWS sin pasar por internet y KMS cifra los datos. El tamaño del modelo y la longitud de salida no protegen nada.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-006",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "En un RAG corporativo, un becario obtiene datos salariales al preguntar al asistente. ¿Cuál es la causa más probable?",
+  "opciones": [
+   "El modelo generativo tiene demasiada temperatura.",
+   "El modelo de embeddings tiene pocas dimensiones.",
+   "La ventana de contexto se ha llenado.",
+   "La recuperación no filtra por los permisos del usuario."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Si la base de conocimiento contiene documentos confidenciales y no se filtra por permisos al recuperar, el modelo puede citar cualquier contenido a cualquier usuario.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-007",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué servicio de AWS registra las llamadas a la API de Bedrock para poder auditarlas?",
+  "opciones": [
+   "Amazon CloudFront.",
+   "AWS CloudTrail.",
+   "AWS Batch.",
+   "Amazon Route 53."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "CloudTrail registra las llamadas a las API de AWS (quién, cuándo y qué) y es la base de la auditoría. Los demás servicios no cumplen esa función.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+  ]
+ },
+ {
+  "id": "sensitive-data-leakage-008",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una persona pide que se borren sus datos. Se eliminan de la base de datos, pero se usaron para el ajuste fino de un modelo. ¿Qué riesgo queda?",
+  "opciones": [
+   "Ninguno: el modelo los olvida al borrarlos de la base.",
+   "Que el modelo pierda la capacidad de responder.",
+   "Que el modelo los haya memorizado y pueda repetirlos.",
+   "Que el coste de inferencia del modelo se duplique."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Lo aprendido queda en los pesos. Borrar el dato de origen no lo borra del modelo; habría que volver a entrenar sin él. Por eso conviene anonimizar antes.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ }
+]

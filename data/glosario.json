@@ -218,6 +218,44 @@
       "en": "Recall-Oriented Understudy for Gisting Evaluation",
       "es": "métrica que mide cuánto de un resumen de referencia aparece en el resumen generado",
       "enlace": "model-evaluation-metrics"
+    },
+    "PII": {
+      "en": "Personally Identifiable Information",
+      "es": "datos personales que identifican a alguien: nombre, documento, dirección, teléfono",
+      "enlace": "sensitive-data-leakage"
+    },
+    "RGPD": {
+      "es": "Reglamento General de Protección de Datos de la Unión Europea",
+      "en": "General Data Protection Regulation (GDPR)"
+    },
+    "ANN": {
+      "en": "Approximate Nearest Neighbor",
+      "es": "búsqueda aproximada de los vecinos más cercanos: rápida y casi siempre exacta",
+      "enlace": "vector-databases"
+    },
+    "HNSW": {
+      "en": "Hierarchical Navigable Small World",
+      "es": "índice en forma de grafo por capas para buscar vectores parecidos muy rápido"
+    },
+    "HTML": {
+      "en": "HyperText Markup Language",
+      "es": "lenguaje de marcado de las páginas web"
+    },
+    "XSS": {
+      "en": "Cross-Site Scripting",
+      "es": "ataque que inyecta código en una página web para que se ejecute en el navegador de otros"
+    },
+    "ISO": {
+      "en": "International Organization for Standardization",
+      "es": "organización que publica normas internacionales, como la ISO 27001 de seguridad"
+    },
+    "SOC": {
+      "en": "System and Organization Controls",
+      "es": "informes de auditoría independientes sobre los controles de un proveedor"
+    },
+    "UE": {
+      "es": "Unión Europea",
+      "en": "European Union (EU)"
     }
   },
   "conceptos": [

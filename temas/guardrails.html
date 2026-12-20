@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardrails (barreras de protección) — AI Trainer</title>
+<meta name="description" content="Qué son los guardrails de un sistema de IA generativa y qué políticas ofrece Amazon Bedrock Guardrails.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/guardrails.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="guardrails">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>Los <strong>guardrails</strong> (barreras de protección) son controles que se colocan alrededor de un modelo para
+        revisar lo que entra y lo que sale, y bloquear o modificar lo que no cumple las normas de la aplicación: contenido
+        dañino, temas que no tocan, datos personales, ataques o respuestas inventadas. No cambian el modelo: funcionan como
+        un filtro a cada lado, y por eso se pueden aplicar igual a cualquier modelo.</p>
+      <p>Son una pieza práctica de la <a href="responsible-ai.html">IA responsable</a>: convierten políticas («nuestro
+        asistente bancario no da consejos de inversión») en reglas que se aplican en cada petición.</p>
+
+      <h2 id="bedrock">Amazon Bedrock Guardrails</h2>
+      <p><a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon Bedrock</a> permite crear un guardrail con varias políticas y asociarlo a un modelo, un
+        agente o una Knowledge Base. Sus políticas:</p>
+      <ul>
+        <li><strong>Filtros de contenido:</strong> odio, insultos, contenido sexual, violencia y conducta indebida, cada uno
+          con un nivel de sensibilidad, más un filtro de <strong>ataques de prompt</strong>
+          (<a href="prompt-injection.html">jailbreak e inyección</a>).</li>
+        <li><strong>Temas denegados:</strong> describes en lenguaje natural temas prohibidos (por ejemplo, «recomendaciones
+          de inversión») y el guardrail los detecta aunque se pregunten con otras palabras.</li>
+        <li><strong>Filtros de palabras:</strong> listas de palabras o frases bloqueadas, incluida una de palabrotas.</li>
+        <li><strong>Filtros de información sensible:</strong> detectan PII y la bloquean o la enmascaran; admiten
+          expresiones regulares propias (ver <a href="sensitive-data-leakage.html">fuga de datos sensibles</a>).</li>
+        <li><strong>Comprobación de fundamentación contextual:</strong> mide si la respuesta se apoya en las fuentes y si
+          responde a la pregunta (ver abajo).</li>
+        <li><strong>Comprobaciones de razonamiento automatizado:</strong> verifican respuestas contra reglas formales
+          definidas por la empresa.</li>
+      </ul>
+      <p>Cuando algo se bloquea, el usuario recibe un mensaje configurable en lugar de la respuesta. La API
+        <strong>ApplyGuardrail</strong> permite usar el mismo guardrail con modelos de fuera de Bedrock.</p>
+
+      <h2 id="fundamentacion">Comprobación de fundamentación</h2>
+      <p>En un <a href="rag.html">RAG</a>, la comprobación de fundamentación compara la respuesta con los documentos
+        recuperados y con la pregunta, y da dos puntuaciones: <strong>fundamentación</strong> (¿lo que dice está en las
+        fuentes?) y <strong>relevancia</strong> (¿responde a lo que se preguntó?). Por debajo del umbral que fijes, la
+        respuesta se bloquea. Es una defensa directa contra las <a href="hallucinations.html">alucinaciones</a>.</p>
+
+      <h2 id="limites">Límites</h2>
+      <ul>
+        <li>Ningún filtro es perfecto: habrá falsos positivos (bloquea lo legítimo) y falsos negativos (deja pasar algo).
+          Ajusta la sensibilidad probando con casos reales.</li>
+        <li>No sustituyen al mínimo privilegio ni a la revisión humana en acciones con consecuencias.</li>
+        <li>Revisan texto (y algunas imágenes): no saben si una acción de un agente es correcta para tu negocio.</li>
+      </ul>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Aplicar el guardrail solo a la salida: también hay que filtrar la entrada (ataques, PII que no debe llegar al
+          modelo).</li>
+        <li>Intentar conseguir lo mismo solo con instrucciones en el prompt de sistema, que el usuario puede manipular.</li>
+        <li>Poner todos los filtros al máximo sin probar: el asistente acaba negándose a todo.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="guardrails"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html" target="_blank" rel="noopener">Amazon Bedrock Guardrails (AWS, documentación de Amazon Bedrock)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html" target="_blank" rel="noopener">Contextual grounding check (AWS, Amazon Bedrock Guardrails)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://aws.amazon.com/bedrock/guardrails/" target="_blank" rel="noopener">Amazon Bedrock Guardrails (AWS)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

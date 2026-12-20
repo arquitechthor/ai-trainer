@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Top 10 para LLM — AI Trainer</title>
+<meta name="description" content="Los diez riesgos de seguridad de las aplicaciones con LLM según OWASP (edición 2025) y cómo se mitiga cada uno.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/owasp-llm-top-10.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="owasp-llm-top-10">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>OWASP es una comunidad abierta que publica guías de seguridad; su lista más famosa es el
+        <a href="../../tech-trainer/tema.html?id=owasp-top-10">OWASP Top 10</a> de aplicaciones web. El <strong>Top 10 para
+        aplicaciones con LLM</strong> hace lo mismo para la IA generativa: los diez riesgos más críticos al construir con
+        <a href="llms.html">LLM</a>, con ejemplos y medidas. La edición actual es la de 2025. Sirve de lista de
+        comprobación al diseñar y revisar una aplicación.</p>
+
+      <h2 id="lista">Los diez riesgos (2025)</h2>
+      <ol>
+        <li><strong>Inyección de prompts:</strong> instrucciones maliciosas en la entrada que cambian lo que hace el
+          modelo. Ver <a href="prompt-injection.html">inyección de prompts</a>.</li>
+        <li><strong>Revelación de información sensible:</strong> el modelo expone PII o secretos. Ver
+          <a href="sensitive-data-leakage.html">fuga de datos sensibles</a>.</li>
+        <li><strong>Cadena de suministro:</strong> modelos, datos o librerías de terceros comprometidos o con licencias
+          inadecuadas.</li>
+        <li><strong>Envenenamiento de datos y modelos:</strong> datos de entrenamiento, ajuste o embeddings manipulados
+          para introducir sesgos, puertas traseras o errores.</li>
+        <li><strong>Manejo inadecuado de la salida:</strong> usar la respuesta del modelo sin validarla en SQL, comandos o
+          HTML (inyecciones clásicas a través del LLM).</li>
+        <li><strong>Agencia excesiva:</strong> un agente con más herramientas, permisos o autonomía de los necesarios.</li>
+        <li><strong>Fuga del prompt de sistema:</strong> revelar instrucciones internas que contienen datos o reglas
+          sensibles.</li>
+        <li><strong>Debilidades de vectores y embeddings:</strong> fallos en el <a href="rag.html">RAG</a>, como
+          recuperar documentos sin respetar permisos o almacenes vectoriales envenenados.</li>
+        <li><strong>Desinformación:</strong> respuestas falsas que parecen ciertas (<a href="hallucinations.html">alucinaciones</a>)
+          y la confianza ciega en ellas.</li>
+        <li><strong>Consumo sin límites:</strong> peticiones masivas o enormes que disparan costes o tumban el servicio, o
+          que intentan copiar el modelo.</li>
+      </ol>
+
+      <h2 id="mitigacion">Medidas que se repiten</h2>
+      <ul>
+        <li><strong>Mínimo privilegio</strong> para modelos y agentes, y aprobación humana en lo importante.</li>
+        <li><strong>Validar</strong> entradas y salidas como cualquier dato externo; <a href="guardrails.html">guardrails</a>
+          a ambos lados.</li>
+        <li><strong>Controlar el origen</strong> de modelos y datos, y revisar lo que entra en el entrenamiento y en el RAG.</li>
+        <li><strong>Límites de uso:</strong> cuotas, límites de tokens por petición y por usuario, y alertas de coste.</li>
+        <li><strong>Fundamentar las respuestas</strong> en fuentes y enseñar al usuario a contrastarlas.</li>
+        <li><strong>Registrar y vigilar</strong> el comportamiento en producción.</li>
+      </ul>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Pensar que la seguridad de un LLM es solo cosa del proveedor del modelo: la mayoría de estos riesgos están en
+          cómo se construye la aplicación.</li>
+        <li>Confundir envenenamiento (manipular los datos) con inyección (manipular la entrada en la inferencia).</li>
+        <li>Dar autonomía total a un agente sin límites de gasto ni de acciones.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="owasp-llm-top-10"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2025 (OWASP GenAI Security Project)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for Large Language Model Applications (OWASP)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://aws.amazon.com/ai/generative-ai/security/" target="_blank" rel="noopener">Generative AI security (AWS)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

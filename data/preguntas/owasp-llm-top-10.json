@@ -1,0 +1,187 @@
+[
+ {
+  "id": "owasp-llm-top-10-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué riesgo encabeza el OWASP Top 10 para aplicaciones con LLM de 2025?",
+  "opciones": [
+   "La cadena de suministro.",
+   "El consumo sin límites.",
+   "La desinformación.",
+   "La inyección de prompts."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La inyección de prompts es el riesgo número 1 de la lista de 2025, seguida de la revelación de información sensible.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-002",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un agente de soporte tiene permiso para borrar cuentas de clientes aunque solo necesita consultarlas. ¿Qué riesgo de la lista describe?",
+  "opciones": [
+   "Desinformación.",
+   "Agencia excesiva.",
+   "Envenenamiento de datos.",
+   "Fuga del prompt de sistema."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La agencia excesiva es dar a un sistema con LLM más funciones, permisos o autonomía de los que necesita; la medida es el mínimo privilegio.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-003",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un atacante consigue añadir documentos falsos a la base de conocimiento que usa un RAG. ¿Qué riesgo es?",
+  "opciones": [
+   "Consumo sin límites de recursos.",
+   "Manejo inadecuado de la salida del modelo.",
+   "Envenenamiento de datos o debilidades de vectores.",
+   "Agencia excesiva del agente de soporte."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Manipular los datos que el sistema aprende o recupera es envenenamiento; cuando afecta al almacén vectorial del RAG entra también en las debilidades de vectores y embeddings.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-004",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una web muestra en HTML la respuesta de un LLM sin escaparla y un atacante logra ejecutar un script en el navegador. ¿Qué riesgo es?",
+  "opciones": [
+   "Manejo inadecuado de la salida.",
+   "Revelación de información sensible.",
+   "Cadena de suministro.",
+   "Fuga del prompt de sistema."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Usar la salida del modelo sin validarla ni escaparla permite ataques clásicos (XSS, inyección SQL) a través del LLM.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-005",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un usuario envía miles de peticiones enormes a un chatbot y dispara la factura. ¿Qué riesgo es y cómo se mitiga?",
+  "opciones": [
+   "Desinformación; con fuentes citadas.",
+   "Agencia excesiva; con menos herramientas.",
+   "Cadena de suministro; con modelos firmados.",
+   "Consumo sin límites; con cuotas y límites de tokens."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El consumo sin límites agota recursos o dinero; se mitiga con cuotas por usuario, límites de tokens por petición y alertas de coste.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-006",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué dos medidas se aplican a varios riesgos de la lista a la vez? (Elige 2)",
+  "opciones": [
+   "Dar el mínimo privilegio a modelos y agentes.",
+   "Subir la temperatura de todas las respuestas.",
+   "Validar entradas y salidas como datos no fiables.",
+   "Usar siempre el modelo con más parámetros."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "El mínimo privilegio y la validación de entradas y salidas reducen la inyección, la agencia excesiva, la fuga de datos y el mal manejo de la salida. Los otros cambios no aportan seguridad.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-007",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una empresa descarga un modelo de un repositorio público sin comprobar su origen y resulta tener una puerta trasera. ¿Qué riesgo es?",
+  "opciones": [
+   "Desinformación.",
+   "Cadena de suministro.",
+   "Fuga del prompt de sistema.",
+   "Consumo sin límites."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los riesgos de la cadena de suministro vienen de modelos, datos o librerías de terceros comprometidos; se mitigan verificando origen e integridad.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ },
+ {
+  "id": "owasp-llm-top-10-008",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un asistente legal inventa una sentencia que no existe y el abogado la cita sin comprobarla. ¿Qué riesgo de la lista describe?",
+  "opciones": [
+   "Desinformación.",
+   "Agencia excesiva.",
+   "Envenenamiento de datos.",
+   "Manejo inadecuado de la salida."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La desinformación incluye las alucinaciones y la confianza excesiva en ellas; se mitiga fundamentando en fuentes y verificando antes de usar la respuesta.",
+  "fuentes": [
+   "https://genai.owasp.org/llm-top-10/"
+  ]
+ }
+]

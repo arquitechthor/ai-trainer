@@ -83,10 +83,10 @@
           <code>RetrievalAugmentationAdvisor</code> (RAG) y <code>SafeGuardAdvisor</code> (bloquea palabras sensibles).</li>
         <li><strong>Memoria de chat:</strong> las API de los modelos no recuerdan nada entre peticiones. <code>ChatMemory</code>
           guarda los mensajes de cada conversación (en memoria o en una base de datos) y un advisor los añade a cada llamada.</li>
-        <li><strong>Embeddings y <code>VectorStore</code>:</strong> un <a href="../tema.html?id=embeddings">embedding</a> es una
+        <li><strong>Embeddings y <code>VectorStore</code>:</strong> un <a href="embeddings.html">embedding</a> es una
           lista de números que representa el significado de un texto; textos parecidos dan vectores cercanos.
           <code>EmbeddingModel</code> los calcula y <code>VectorStore</code> es una API común sobre
-          <a href="../tema.html?id=vector-databases">bases vectoriales</a> (PGVector, Qdrant, Redis, Milvus, Elasticsearch…)
+          <a href="vector-databases.html">bases vectoriales</a> (PGVector, Qdrant, Redis, Milvus, Elasticsearch…)
           para guardarlos y buscar los más parecidos, con filtros por metadatos.</li>
         <li><strong>ETL de documentos:</strong> lectores (PDF, texto, JSON…), troceado y carga en el <code>VectorStore</code>:
           el paso previo de cualquier <a href="rag.html">RAG</a>.</li>
@@ -150,7 +150,7 @@ Ticket t = chat.prompt().user(correo).call().entity(Ticket.class);</code></pre>
         <li><strong>Fiarse a ciegas de <code>entity()</code>:</strong> el objeto puede llegar con campos vacíos o valores
           absurdos. Valídalo como cualquier entrada externa y decide qué hacer si falla.</li>
         <li><strong>Herramientas peligrosas sin control:</strong> el modelo decide cuándo llamarlas, y un texto malicioso puede
-          empujarle a hacerlo (<a href="../tema.html?id=prompt-injection">inyección de prompt</a>). Comprueba permisos dentro
+          empujarle a hacerlo (<a href="prompt-injection.html">inyección de prompt</a>). Comprueba permisos dentro
           del método y pide confirmación antes de acciones irreversibles.</li>
         <li><strong>Descripciones vagas:</strong> el modelo elige herramienta por su nombre y descripción; si no dicen qué hace y
           cuándo usarla, la usará mal o no la usará.</li>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inferencia frente a entrenamiento — AI Trainer</title>
+<meta name="description" content="Diferencia entre entrenar un modelo y usarlo (inferencia): qué cuesta cada fase y qué opciones de inferencia ofrece AWS.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/inference-vs-training.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="inference-vs-training">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>Un modelo vive dos fases muy distintas. En el <strong>entrenamiento</strong> aprende: recorre muchísimos ejemplos,
+        compara lo que predice con lo correcto y ajusta sus <a class="concepto" data-concepto="modelo">parámetros</a> (los
+        pesos) para equivocarse menos. En la <strong>inferencia</strong> ya no aprende: con los pesos congelados, recibe una
+        entrada nueva y produce una salida, que en un <a href="llms.html">LLM</a> es el texto token a token.</p>
+      <p>Entrenar es como estudiar para un examen durante meses; inferir es contestar cada pregunta el día del examen con
+        lo que ya sabes. Lo que el modelo «sabe» queda fijado al terminar el entrenamiento: por eso tiene una fecha de corte
+        y no conoce lo que pasó después, salvo que se lo des en el prompt (por ejemplo con <a href="rag.html">RAG</a>).</p>
+
+      <h2 id="fases">Las fases del entrenamiento</h2>
+      <ul>
+        <li><strong>Preentrenamiento:</strong> el modelo fundacional (FM) aprende el lenguaje con enormes cantidades de
+          texto sin etiquetar. Cuesta millones y semanas de miles de GPU: casi ninguna empresa lo hace.</li>
+        <li><strong><a href="fine-tuning.html">Ajuste fino</a>:</strong> se sigue entrenando un modelo ya preentrenado con
+          datos propios y etiquetados para una tarea o un estilo. Mucho más barato, pero sigue cambiando pesos.</li>
+        <li><strong>Preentrenamiento continuo:</strong> se le dan más datos sin etiquetar de un dominio (textos legales,
+          médicos) para que aprenda su vocabulario.</li>
+      </ul>
+      <p>En cambio, <strong>dar ejemplos en el prompt</strong> (<a href="prompt-engineering.html">ingeniería de prompts</a>,
+        <em>few-shot</em>) o añadir documentos con RAG <strong>no es entrenar</strong>: los pesos no cambian, todo ocurre en
+        la inferencia y se olvida al acabar la petición.</p>
+
+      <h2 id="comparacion">Comparación</h2>
+      <div class="tabla-scroll"><table>
+        <thead><tr><th></th><th>Entrenamiento</th><th>Inferencia</th></tr></thead>
+        <tbody>
+          <tr><td>Qué hace</td><td>Ajusta los pesos con datos</td><td>Usa los pesos para responder</td></tr>
+          <tr><td>Cuándo</td><td>Una vez (o de vez en cuando)</td><td>En cada petición, siempre</td></tr>
+          <tr><td>Datos</td><td>Grandes conjuntos, a menudo etiquetados</td><td>Una entrada: el prompt o un registro</td></tr>
+          <tr><td>Coste</td><td>Alto y puntual (horas de GPU)</td><td>Pequeño por petición, pero continuo</td></tr>
+          <tr><td>Qué importa</td><td>Calidad de los datos, épocas, hiperparámetros</td><td>Latencia, rendimiento y coste por token</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="costes">Coste de la inferencia</h2>
+      <p>Con un modelo en uso, la inferencia suele acabar costando más que el entrenamiento, porque se paga en cada
+        petición. En un LLM el coste y la latencia dependen sobre todo de los <a href="tokens-context-window.html">tokens</a>
+        de entrada y de salida y del tamaño del modelo. Para bajarlos: elegir el modelo más pequeño que cumpla
+        (<a href="model-selection.html">elección del modelo</a>), acortar prompts y respuestas, cachear lo que se repite y
+        procesar por lotes lo que no corre prisa. Los <a href="sampling-parameters.html">parámetros de muestreo</a>
+        (temperatura, top-p, longitud máxima) también se fijan en la inferencia, no en el entrenamiento.</p>
+      <p>El hardware también se especializa: AWS tiene chips propios para cada fase, <strong>Trainium</strong> para
+        entrenar e <strong>Inferentia</strong> para inferir con menos coste que una GPU de uso general.</p>
+
+      <h2 id="opciones-aws">Opciones de inferencia en AWS</h2>
+      <p>En <a href="https://arquitechthor.github.io/aws-trainer/servicios/sagemaker-ai.html">Amazon SageMaker AI</a> se despliega un modelo de cuatro formas, según el tráfico:</p>
+      <ul>
+        <li><strong>Tiempo real</strong> (<em>real-time</em>): un endpoint siempre encendido con baja latencia, para
+          tráfico continuo e interactivo. Pagas las instancias aunque no haya peticiones.</li>
+        <li><strong>Sin servidor</strong> (<em>Serverless Inference</em>): escala solo, también a cero; ideal para tráfico
+          intermitente que tolera algún arranque en frío.</li>
+        <li><strong>Asíncrona</strong> (<em>Asynchronous Inference</em>): encola peticiones con cargas grandes o
+          procesos largos y avisa al terminar; puede escalar a cero cuando no hay cola.</li>
+        <li><strong>Por lotes</strong> (<em>Batch Transform</em>): procesa un conjunto de datos entero sin endpoint
+          permanente, cuando no hace falta respuesta inmediata.</li>
+      </ul>
+      <p>En <a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon Bedrock</a> no gestionas servidores: <strong>bajo demanda</strong> pagas por token;
+        con <strong>Provisioned Throughput</strong> reservas capacidad durante un plazo (necesario para usar un modelo
+        personalizado con ajuste fino y para garantizar rendimiento); y la <strong>inferencia por lotes</strong> procesa
+        muchos prompts guardados en S3 a menor precio que bajo demanda.</p>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Creer que el modelo «aprende» de las conversaciones: en la inferencia los pesos no cambian. Si un producto
+          aprende de tus datos, es porque alguien los usa después para entrenar.</li>
+        <li>Reentrenar para añadir datos que cambian cada día: suele bastar con RAG, más barato y siempre al día.</li>
+        <li>Desplegar un endpoint en tiempo real para un proceso nocturno: la inferencia por lotes cuesta mucho menos.</li>
+        <li>Mirar solo el precio del entrenamiento: en producción manda el coste por petición multiplicado por el tráfico.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="inference-vs-training"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html" target="_blank" rel="noopener">Deploy models for inference (AWS, documentación de SageMaker AI)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html" target="_blank" rel="noopener">Provisioned Throughput (AWS, documentación de Amazon Bedrock)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html" target="_blank" rel="noopener">Batch inference (AWS, documentación de Amazon Bedrock)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

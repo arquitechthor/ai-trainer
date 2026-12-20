@@ -1,0 +1,187 @@
+[
+ {
+  "id": "inference-vs-training-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "¿Qué ocurre con los pesos de un modelo durante la inferencia?",
+  "opciones": [
+   "Se ajustan un poco con cada petición respondida.",
+   "Se mantienen fijos: solo se usan para calcular la salida.",
+   "Se borran y se vuelven a cargar en cada petición.",
+   "Se actualizan con los datos del prompt del usuario."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "En la inferencia el modelo no aprende: usa los pesos fijados en el entrenamiento para producir la salida. Cambiarlos es entrenar (por ejemplo, con ajuste fino).",
+  "fuentes": [
+   "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-002",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "Una empresa da cinco ejemplos de respuestas en el prompt para que el modelo imite su estilo. ¿Qué está haciendo?",
+  "opciones": [
+   "Ajuste fino del modelo con datos etiquetados.",
+   "Preentrenamiento continuo con textos de su dominio.",
+   "Entrenamiento por refuerzo con valoraciones humanas.",
+   "Aprendizaje en contexto, sin cambiar los pesos."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los ejemplos en el prompt (few-shot) solo influyen en esa inferencia; el modelo no se entrena ni guarda nada. El ajuste fino sí cambia los pesos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-003",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "Un modelo de SageMaker AI recibe peticiones solo unas pocas veces al día y puede tolerar algo de latencia al arrancar. ¿Qué opción de despliegue es más económica?",
+  "opciones": [
+   "Un endpoint de inferencia en tiempo real siempre activo.",
+   "Serverless Inference, que escala hasta cero instancias.",
+   "Un trabajo de entrenamiento programado cada hora.",
+   "Provisioned Throughput reservado durante un mes."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Serverless Inference escala a cero cuando no hay tráfico y solo cobra por uso, a cambio de posibles arranques en frío. Un endpoint en tiempo real cobra todo el tiempo.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-004",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "Cada noche hay que clasificar dos millones de registros guardados en S3 y nadie necesita los resultados al momento. ¿Qué opción encaja mejor?",
+  "opciones": [
+   "Serverless Inference con una petición por registro.",
+   "Un endpoint en tiempo real llamado registro a registro.",
+   "Reentrenar el modelo cada noche con esos registros.",
+   "Inferencia por lotes (Batch Transform) sobre el conjunto."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La inferencia por lotes procesa conjuntos grandes sin mantener un endpoint permanente y es la opción natural cuando no se necesita respuesta inmediata.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-005",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "Una empresa ha hecho ajuste fino de un modelo en Amazon Bedrock y quiere usarlo en producción. ¿Qué necesita para invocarlo?",
+  "opciones": [
+   "Nada más: se invoca bajo demanda como cualquier modelo base.",
+   "Copiarlo a un bucket de S3 y llamarlo desde Lambda.",
+   "Comprar Provisioned Throughput para ese modelo.",
+   "Volver a entrenarlo con inferencia por lotes."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "En Bedrock, los modelos personalizados con ajuste fino se usan a través de Provisioned Throughput, que reserva capacidad dedicada para ellos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-006",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "En una aplicación con millones de usuarios, ¿qué coste suele crecer más con el tiempo?",
+  "opciones": [
+   "El preentrenamiento del modelo fundacional.",
+   "La inferencia, porque se paga en cada petición.",
+   "El ajuste fino, que se repite en cada consulta.",
+   "El etiquetado de los datos de entrenamiento."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El entrenamiento es un coste puntual; la inferencia se paga continuamente por petición o por token, así que con mucho tráfico acaba dominando.",
+  "fuentes": [
+   "https://aws.amazon.com/bedrock/pricing/"
+  ]
+ },
+ {
+  "id": "inference-vs-training-007",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "¿Qué dos medidas reducen el coste de inferencia de un LLM? (Elige 2)",
+  "opciones": [
+   "Usar el modelo más pequeño que cumpla la tarea.",
+   "Aumentar la temperatura del muestreo.",
+   "Acortar los prompts y limitar la longitud de salida.",
+   "Añadir más épocas al entrenamiento."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "El coste depende del tamaño del modelo y de los tokens de entrada y salida. La temperatura cambia la variedad de la respuesta, no su coste, y las épocas son del entrenamiento.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+  ]
+ },
+ {
+  "id": "inference-vs-training-008",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Fundamentos de IA generativa",
+  "enunciado": "¿Qué chip diseñó AWS específicamente para abaratar la inferencia de modelos?",
+  "opciones": [
+   "AWS Trainium.",
+   "AWS Inferentia.",
+   "AWS Graviton.",
+   "AWS Nitro."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Inferentia está pensado para inferencia de alto rendimiento y bajo coste; Trainium, para entrenamiento. Graviton es una CPU de uso general y Nitro, la base de virtualización.",
+  "fuentes": [
+   "https://aws.amazon.com/ai/machine-learning/inferentia/"
+  ]
+ }
+]

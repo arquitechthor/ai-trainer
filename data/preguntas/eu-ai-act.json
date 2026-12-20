@@ -1,0 +1,187 @@
+[
+ {
+  "id": "eu-ai-act-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Según el reglamento europeo de IA, ¿en qué categoría está un sistema de puntuación social de los ciudadanos?",
+  "opciones": [
+   "Riesgo mínimo.",
+   "Riesgo limitado.",
+   "Alto riesgo.",
+   "Riesgo inaceptable."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La puntuación social está entre las prácticas prohibidas por suponer un riesgo inaceptable para los derechos de las personas.",
+  "fuentes": [
+   "https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai"
+  ]
+ },
+ {
+  "id": "eu-ai-act-002",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una empresa usa IA para filtrar currículos y decidir a quién entrevista. ¿Cómo la clasifica el reglamento?",
+  "opciones": [
+   "Riesgo mínimo, sin obligaciones.",
+   "Alto riesgo, con obligaciones estrictas.",
+   "Prohibida en toda la Unión Europea.",
+   "Fuera del reglamento por ser uso interno."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El empleo y la selección de personal son un ámbito de alto riesgo: se permite, con gestión de riesgos, datos de calidad, documentación y supervisión humana.",
+  "fuentes": [
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  ]
+ },
+ {
+  "id": "eu-ai-act-003",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué obligación tiene un chatbot de atención al cliente según el reglamento?",
+  "opciones": [
+   "Avisar a las personas de que hablan con una IA.",
+   "Obtener una certificación ISO antes de lanzarse.",
+   "Funcionar solo con modelos entrenados en la UE.",
+   "Revisar cada respuesta con una persona."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los sistemas que interactúan con personas tienen obligaciones de transparencia: el usuario debe saber que habla con una IA.",
+  "fuentes": [
+   "https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai"
+  ]
+ },
+ {
+  "id": "eu-ai-act-004",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué servicio de AWS permite descargar los informes de cumplimiento de AWS, como las certificaciones ISO y SOC?",
+  "opciones": [
+   "AWS Audit Manager.",
+   "AWS Artifact.",
+   "Amazon Inspector.",
+   "AWS Trusted Advisor."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "AWS Artifact es el portal de autoservicio para los informes de cumplimiento y acuerdos de AWS. Audit Manager recopila evidencias de tu propio uso.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ]
+ },
+ {
+  "id": "eu-ai-act-005",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Un equipo debe demostrar en una auditoría que su uso de IA generativa sigue buenas prácticas. ¿Qué servicio recopila evidencias de forma continua?",
+  "opciones": [
+   "AWS Audit Manager.",
+   "Amazon Macie.",
+   "AWS Artifact.",
+   "Amazon Comprehend."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Audit Manager recopila evidencias automáticamente frente a marcos de control, incluido uno de buenas prácticas de IA generativa.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html"
+  ]
+ },
+ {
+  "id": "eu-ai-act-006",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "¿Qué dos herramientas de AWS ayudan a documentar y gobernar modelos de forma transparente? (Elige 2)",
+  "opciones": [
+   "SageMaker Model Cards.",
+   "Amazon CloudFront.",
+   "AWS AI Service Cards.",
+   "Amazon EC2 Auto Scaling."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "Las Model Cards documentan tus modelos y las AI Service Cards los usos previstos y límites de los servicios de IA de AWS. Los otros dos no tienen que ver con la gobernanza.",
+  "fuentes": [
+   "https://aws.amazon.com/ai/responsible-ai/resources/"
+  ]
+ },
+ {
+  "id": "eu-ai-act-007",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "Una empresa estadounidense ofrece un servicio de IA a clientes en España. ¿Le afecta el reglamento europeo?",
+  "opciones": [
+   "No, solo afecta a empresas con sede en la UE.",
+   "Solo si entrena sus modelos en la UE.",
+   "Sí, porque ofrece IA en el mercado de la UE.",
+   "Solo si factura más de mil millones."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El reglamento se aplica a quien comercializa o usa sistemas de IA en la Unión, esté donde esté su sede.",
+  "fuentes": [
+   "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  ]
+ },
+ {
+  "id": "eu-ai-act-008",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Seguridad, cumplimiento y gobernanza de soluciones de IA",
+  "enunciado": "En el modelo de responsabilidad compartida, ¿quién debe asegurar que un sistema de IA construido sobre Bedrock cumple la normativa?",
+  "opciones": [
+   "AWS, porque aloja el modelo.",
+   "El proveedor del modelo fundacional.",
+   "Nadie, si el modelo es de código abierto.",
+   "El cliente que construye y usa el sistema."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "AWS protege la infraestructura del servicio; el uso que haces del modelo, tus datos y la supervisión son responsabilidad del cliente.",
+  "fuentes": [
+   "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ]
+ }
+]

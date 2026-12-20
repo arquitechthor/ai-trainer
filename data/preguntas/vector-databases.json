@@ -1,0 +1,187 @@
+[
+ {
+  "id": "vector-databases-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Cuál es la operación principal de una base de datos vectorial?",
+  "opciones": [
+   "Buscar los vectores más parecidos a uno dado.",
+   "Ejecutar transacciones con bloqueo de filas.",
+   "Generar texto a partir de un prompt.",
+   "Comprimir documentos para ahorrar espacio."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Una base de datos vectorial está optimizada para la búsqueda por similitud: devolver los k vectores más cercanos a la consulta.",
+  "fuentes": [
+   "https://aws.amazon.com/what-is/vector-databases/"
+  ]
+ },
+ {
+  "id": "vector-databases-002",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Por qué las bases vectoriales usan índices de búsqueda aproximada (ANN) como HNSW?",
+  "opciones": [
+   "Porque garantizan siempre el resultado exacto.",
+   "Porque eliminan la necesidad de calcular embeddings.",
+   "Porque permiten guardar texto sin vectores.",
+   "Porque cambian algo de exactitud por mucha velocidad."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Comparar con todos los vectores es lento a gran escala; los índices ANN miran solo una parte del espacio y devuelven resultados casi siempre correctos en milisegundos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html"
+  ]
+ },
+ {
+  "id": "vector-databases-003",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Una empresa guarda sus datos en Amazon Aurora PostgreSQL y quiere añadir búsqueda semántica sin desplegar otro sistema. ¿Qué opción encaja?",
+  "opciones": [
+   "Exportar los datos a Amazon Redshift cada noche.",
+   "Usar la extensión pgvector en la misma base de datos.",
+   "Guardar los vectores en ficheros CSV dentro de S3.",
+   "Crear una tabla de DynamoDB por cada documento."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "pgvector añade tipos y búsquedas vectoriales a PostgreSQL, así que Aurora PostgreSQL puede actuar como almacén vectorial junto al resto de los datos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html"
+  ]
+ },
+ {
+  "id": "vector-databases-004",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Cuál de estos servicios puede crear Amazon Bedrock automáticamente como almacén vectorial al configurar una Knowledge Base?",
+  "opciones": [
+   "Amazon OpenSearch Serverless.",
+   "Amazon DynamoDB con índices globales.",
+   "Amazon ElastiCache para Memcached.",
+   "Amazon Redshift Serverless."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Al crear una Knowledge Base, Bedrock puede crear por ti una colección vectorial de OpenSearch Serverless (entre otras opciones). DynamoDB, ElastiCache y Redshift no son almacenes vectoriales de Knowledge Bases.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+  ]
+ },
+ {
+  "id": "vector-databases-005",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "En un RAG interno, un empleado recupera fragmentos de documentos de recursos humanos que no debería ver. ¿Qué medida lo evita mejor?",
+  "opciones": [
+   "Usar un modelo de embeddings con más dimensiones.",
+   "Bajar la temperatura del modelo generativo.",
+   "Aumentar el número de resultados recuperados.",
+   "Filtrar la búsqueda por metadatos de permisos del usuario."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La base vectorial debe aplicar los permisos: guardar metadatos de acceso con cada trozo y filtrar por ellos en cada consulta. Los demás cambios no limitan qué se recupera.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+  ]
+ },
+ {
+  "id": "vector-databases-006",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Qué dos servicios de AWS pueden actuar como almacén vectorial? (Elige 2)",
+  "opciones": [
+   "Amazon OpenSearch Service.",
+   "Amazon SQS.",
+   "Amazon Aurora PostgreSQL con pgvector.",
+   "AWS Step Functions."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "OpenSearch Service tiene búsqueda k-NN y Aurora PostgreSQL la consigue con pgvector. SQS es una cola de mensajes y Step Functions orquesta flujos de trabajo.",
+  "fuentes": [
+   "https://aws.amazon.com/what-is/vector-databases/"
+  ]
+ },
+ {
+  "id": "vector-databases-007",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Además del vector, ¿qué conviene guardar de cada fragmento en la base vectorial?",
+  "opciones": [
+   "Solo el vector: el texto se puede regenerar.",
+   "El texto original y sus metadatos.",
+   "Los pesos del modelo de embeddings usado.",
+   "El prompt completo que se usará después."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Sin el texto no se puede pasar el contexto al modelo ni mostrarlo, y sin metadatos no se puede filtrar (por fecha, origen o permisos).",
+  "fuentes": [
+   "https://aws.amazon.com/what-is/vector-databases/"
+  ]
+ },
+ {
+  "id": "vector-databases-008",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Las respuestas de un RAG citan políticas que se cambiaron hace meses. ¿Cuál es la causa más probable?",
+  "opciones": [
+   "La ventana de contexto del modelo es demasiado grande.",
+   "El índice HNSW está configurado para baja latencia.",
+   "No se ha vuelto a sincronizar el almacén vectorial.",
+   "La similitud coseno falla con los textos largos."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Si los documentos cambian y no se vuelve a ingerir (sincronizar) la fuente, los vectores guardados siguen apuntando al contenido viejo.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+  ]
+ }
+]

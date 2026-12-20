@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de datos vectoriales — AI Trainer</title>
+<meta name="description" content="Qué es una base de datos vectorial, cómo busca los vectores más parecidos y qué opciones hay en AWS para RAG.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/vector-databases.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="vector-databases">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>Una <strong>base de datos vectorial</strong> guarda <a href="embeddings.html">embeddings</a> junto con el dato
+        del que salen (el trozo de texto, un identificador) y sus <strong>metadatos</strong> (fecha, autor, departamento).
+        Su operación estrella no es «busca la fila con este id», sino «dame los <em>k</em> vectores más parecidos a este».
+        Es la memoria de consulta de casi toda aplicación <a href="rag.html">RAG</a>.</p>
+
+      <h2 id="busqueda">Cómo busca: exacta o aproximada</h2>
+      <p>Comparar la consulta con todos los vectores (búsqueda exacta o <em>k-NN</em> por fuerza bruta) es preciso pero
+        lento cuando hay millones. Por eso se usan <strong>índices de búsqueda aproximada</strong> (ANN): organizan los
+        vectores para mirar solo una parte y devolver resultados casi siempre correctos en milisegundos. El más conocido es
+        <strong>HNSW</strong>, un grafo por capas que salta rápido hacia la zona del espacio donde está la respuesta. Se
+        cambia un poco de exactitud por mucha velocidad, y ese equilibrio se ajusta con los parámetros del índice.</p>
+      <p>Muchas bases vectoriales combinan esto con <strong>filtros por metadatos</strong> («solo documentos de 2026 del
+        departamento legal») y con la búsqueda por palabras de siempre: es la
+        <a href="../tema.html?id=semantic-hybrid-search">búsqueda híbrida</a>.</p>
+
+      <h2 id="en-aws">Almacenes vectoriales en AWS</h2>
+      <ul>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/opensearch-service.html">Amazon OpenSearch Service</a> y OpenSearch Serverless: motor de búsqueda con
+          búsqueda vectorial (k-NN) y por texto; Bedrock puede crear una colección de OpenSearch Serverless por ti al configurar una Knowledge Base.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/aurora.html">Amazon Aurora</a> y Amazon RDS para PostgreSQL con la extensión
+          <a href="../tema.html?id=pgvector">pgvector</a>: vectores en la misma base relacional que el resto de tus datos.</li>
+        <li><strong>Amazon Neptune Analytics</strong> (grafos con búsqueda vectorial), <strong>Amazon MemoryDB</strong>
+          (en memoria, latencia muy baja) y <strong>Amazon DocumentDB</strong> también admiten búsqueda vectorial.</li>
+      </ul>
+      <p>Las <strong>Knowledge Bases</strong> de <a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon Bedrock</a> se conectan a estos almacenes (y a
+        otros como Pinecone, Redis Enterprise Cloud o MongoDB Atlas) y se encargan de rellenarlos y consultarlos.</p>
+
+      <h2 id="elegir">Cómo elegir</h2>
+      <ul>
+        <li><strong>¿Ya usas PostgreSQL?</strong> pgvector evita otro sistema y permite unir vectores y datos con SQL.</li>
+        <li><strong>¿Necesitas búsqueda híbrida y mucho volumen?</strong> OpenSearch.</li>
+        <li><strong>¿Quieres no gestionar nada?</strong> Una Knowledge Base con OpenSearch Serverless creada por Bedrock.</li>
+        <li><strong>¿Latencia de milisegundos en tiempo real?</strong> Un almacén en memoria como MemoryDB.</li>
+      </ul>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Guardar solo el vector: sin el texto y los metadatos no puedes mostrar ni filtrar lo que encuentras.</li>
+        <li>No controlar el acceso: un usuario no debería recuperar trozos de documentos que no puede leer. Filtra por
+          metadatos de permisos en cada consulta.</li>
+        <li>Indexar con un modelo de embeddings y consultar con otro.</li>
+        <li>Olvidar actualizar el índice cuando cambian los documentos: el RAG responderá con información vieja.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="vector-databases"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://aws.amazon.com/what-is/vector-databases/" target="_blank" rel="noopener">What is a vector database? (AWS)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html" target="_blank" rel="noopener">Set up a vector store for a knowledge base (AWS, documentación de Amazon Bedrock)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html" target="_blank" rel="noopener">k-NN search in Amazon OpenSearch Service (AWS)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

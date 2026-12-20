@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reglamento europeo de IA — AI Trainer</title>
+<meta name="description" content="El reglamento europeo de inteligencia artificial: niveles de riesgo, obligaciones, plazos y herramientas de gobernanza de AWS.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/eu-ai-act.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="eu-ai-act">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>El <strong>Reglamento (UE) 2024/1689</strong>, conocido como <em>AI Act</em>, es la primera ley general sobre
+        inteligencia artificial. Entró en vigor el 1 de agosto de 2024 y se aplica por fases. No regula la tecnología en
+        abstracto, sino sus <strong>usos</strong>: cuanto más riesgo tiene un uso para la salud, la seguridad o los
+        derechos de las personas, más obligaciones. Afecta a quien vende o usa IA en la Unión, aunque esté fuera de ella,
+        y se suma a otras normas como el <a href="../../tech-trainer/tema.html?id=gdpr">RGPD</a>.</p>
+
+      <h2 id="riesgos">Niveles de riesgo</h2>
+      <ul>
+        <li><strong>Riesgo inaceptable (prohibido):</strong> puntuación social de personas, manipulación que explota
+          vulnerabilidades, reconocimiento de emociones en el trabajo o en la escuela, y la mayor parte de la
+          identificación biométrica en tiempo real en espacios públicos por la policía.</li>
+        <li><strong>Alto riesgo:</strong> IA en ámbitos sensibles como selección de personal, concesión de créditos,
+          educación, infraestructuras críticas, justicia o productos regulados. Se permite, con obligaciones: gestión de
+          riesgos, datos de calidad, documentación técnica, registros, transparencia, supervisión humana, precisión y
+          ciberseguridad.</li>
+        <li><strong>Riesgo limitado (transparencia):</strong> avisar a las personas de que hablan con una IA y marcar el
+          contenido generado o manipulado (las <em>ultrafalsificaciones</em> o <em>deepfakes</em>).</li>
+        <li><strong>Riesgo mínimo:</strong> filtros de spam, videojuegos… sin obligaciones nuevas.</li>
+      </ul>
+      <p>Aparte están los <strong>modelos de IA de uso general</strong> (los modelos fundacionales): sus proveedores deben
+        documentarlos, respetar los derechos de autor y publicar un resumen de los datos de entrenamiento; los de riesgo
+        sistémico, además, evaluarlos y mitigar riesgos.</p>
+
+      <h2 id="roles">Quién responde</h2>
+      <p>El <strong>proveedor</strong> desarrolla el sistema y lo pone en el mercado; el <strong>responsable del
+        despliegue</strong> (<em>deployer</em>) lo usa en su actividad. Una empresa que construye un asistente sobre un
+        modelo de terceros puede ser proveedora de su sistema aunque no haya entrenado el modelo.</p>
+
+      <h2 id="plazos">Plazos</h2>
+      <ul>
+        <li><strong>2 de febrero de 2025:</strong> prohibiciones y obligación de alfabetización en IA del personal.</li>
+        <li><strong>2 de agosto de 2025:</strong> obligaciones de los modelos de uso general y gobernanza.</li>
+        <li><strong>Agosto de 2026 y 2027:</strong> la mayor parte de las obligaciones de alto riesgo y transparencia. A
+          finales de 2025 la Comisión propuso retrasar algunas fechas de alto riesgo: comprueba el calendario vigente.</li>
+      </ul>
+      <p>Las multas llegan hasta 35 millones de euros o el 7 % de la facturación mundial por usar prácticas prohibidas.</p>
+
+      <h2 id="en-aws">Gobernanza y cumplimiento en AWS</h2>
+      <p>Para el examen AIF-C01 importa sobre todo qué herramientas ayudan a gobernar y demostrar cumplimiento:</p>
+      <ul>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/artifact.html">AWS Artifact</a>: descarga de los informes de cumplimiento de AWS (ISO, SOC…).</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/audit-manager.html">AWS Audit Manager</a>: recopila evidencias de forma continua para auditorías, con marcos
+          predefinidos, también para IA generativa.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/config.html">AWS Config</a> y <a href="https://arquitechthor.github.io/aws-trainer/servicios/cloudtrail.html">AWS CloudTrail</a>: registran la configuración de los
+          recursos y quién hizo qué.</li>
+        <li><strong>AWS AI Service Cards</strong>: documentan usos previstos y límites de los servicios de IA de AWS.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/sagemaker-ai.html">SageMaker AI</a>: Model Cards para documentar modelos, Clarify para detectar sesgos y
+          Model Monitor para vigilarlos en producción.</li>
+      </ul>
+      <p>AWS sigue el modelo de <strong>responsabilidad compartida</strong>: protege la infraestructura, pero cumplir el
+        reglamento con tu sistema (datos, uso, supervisión) es responsabilidad tuya.</p>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Pensar que solo afecta a empresas europeas: se aplica a quien ofrece o usa IA en la UE.</li>
+        <li>Creer que todo uso de IA es de alto riesgo: la mayoría es de riesgo mínimo o limitado.</li>
+        <li>Suponer que usar un modelo de un gran proveedor traslada a él todas las obligaciones.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="eu-ai-act"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Reglamento (UE) 2024/1689 de Inteligencia Artificial (EUR-Lex)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai" target="_blank" rel="noopener">Marco regulador de la IA (Comisión Europea)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/aws-generative-ai-best-practices.html" target="_blank" rel="noopener">AWS generative AI best practices framework (AWS Audit Manager)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

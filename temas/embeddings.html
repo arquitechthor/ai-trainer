@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embeddings (vectores de significado) — AI Trainer</title>
+<meta name="description" content="Qué es un embedding, cómo se mide la similitud entre vectores y para qué se usan: búsqueda semántica, RAG, agrupación y recomendaciones.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/embeddings.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="embeddings">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>Un <strong>embedding</strong> es una lista de números (un vector) que representa el significado de un texto, una
+        imagen u otro dato. Lo genera un <strong>modelo de embeddings</strong>, entrenado para que dos contenidos con
+        significado parecido produzcan vectores cercanos. «Mi perro no para de ladrar» y «el can ladra sin descanso» no
+        comparten casi palabras, pero sus vectores quedan muy próximos.</p>
+      <p>Cada número es una coordenada en un espacio de cientos o miles de <strong>dimensiones</strong>. Ninguna dimensión
+        significa algo legible por sí sola: el significado está en la posición relativa de unos vectores respecto a otros.</p>
+
+      <h2 id="similitud">Cómo se compara: la similitud</h2>
+      <p>Para saber si dos textos se parecen se calcula la distancia entre sus vectores. La medida más usada es la
+        <strong>similitud coseno</strong>: mira el ángulo entre los dos vectores; si apuntan en la misma dirección, el valor
+        se acerca a 1 (muy parecidos). También se usan el producto escalar y la distancia euclídea. Buscar «los vectores más
+        cercanos a este» es la base de la <a href="../tema.html?id=semantic-hybrid-search">búsqueda semántica</a>.</p>
+
+      <h2 id="usos">Para qué se usan</h2>
+      <ul>
+        <li><strong>Búsqueda semántica:</strong> encontrar documentos por lo que significan, no por palabras exactas.</li>
+        <li><strong><a href="rag.html">RAG</a>:</strong> se trocean los documentos (<a href="../tema.html?id=chunking">chunking</a>),
+          se calcula el embedding de cada trozo y se guarda en una <a href="vector-databases.html">base de datos
+          vectorial</a>; al preguntar, se busca con el embedding de la pregunta y los trozos más cercanos van al prompt.</li>
+        <li><strong>Agrupación y clasificación:</strong> textos con vectores cercanos tratan del mismo tema.</li>
+        <li><strong>Recomendaciones:</strong> productos o artículos «parecidos a lo que te gustó».</li>
+        <li><strong>Detección de duplicados y anomalías:</strong> un vector muy lejos de los demás es raro.</li>
+      </ul>
+
+      <h2 id="en-aws">En AWS</h2>
+      <p><a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon Bedrock</a> ofrece modelos de embeddings como <strong>Amazon Titan Text Embeddings</strong>
+        (texto, con tamaño de vector configurable), <strong>Titan Multimodal Embeddings</strong> (texto e imágenes en el
+        mismo espacio, para buscar imágenes con una frase) y modelos de terceros como los de Cohere. Las
+        <strong>Knowledge Bases</strong> de Bedrock automatizan el proceso completo de RAG: trocean, calculan los
+        embeddings y los guardan en el almacén vectorial que elijas.</p>
+
+      <h2 id="decisiones">Decisiones que importan</h2>
+      <ul>
+        <li><strong>El mismo modelo para todo:</strong> los vectores de modelos distintos no son comparables. Si cambias de
+          modelo de embeddings, hay que recalcular todos los documentos.</li>
+        <li><strong>Dimensiones:</strong> más dimensiones suelen captar más matices, pero ocupan más y la búsqueda es más
+          lenta y cara.</li>
+        <li><strong>Tamaño de los trozos:</strong> un trozo enorme mezcla temas y su vector «se diluye»; uno minúsculo
+          pierde contexto.</li>
+        <li><strong>Idioma y dominio:</strong> elige un modelo que funcione bien en tu idioma y con tu vocabulario.</li>
+      </ul>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Confundir un embedding con un modelo generativo: el modelo de embeddings no escribe texto, solo lo convierte en
+          un vector.</li>
+        <li>Pensar que un embedding es un cifrado: a partir de los vectores se puede llegar a deducir parte del texto
+          original. Protégelos como los datos de los que salen.</li>
+        <li>Mezclar en el mismo índice vectores de dos modelos distintos.</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="embeddings"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://aws.amazon.com/what-is/embeddings-in-machine-learning/" target="_blank" rel="noopener">What are embeddings in machine learning? (AWS)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html" target="_blank" rel="noopener">Amazon Titan Embeddings (AWS, documentación de Amazon Bedrock)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/embeddings" target="_blank" rel="noopener">Embeddings, Machine Learning Crash Course (Google for Developers)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

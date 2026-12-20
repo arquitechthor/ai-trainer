@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuga de datos sensibles — AI Trainer</title>
+<meta name="description" content="Cómo puede un sistema de IA filtrar datos personales o confidenciales y qué medidas y servicios de AWS lo evitan.">
+<link rel="canonical" href="https://arquitechthor.github.io/ai-trainer/temas/sensitive-data-leakage.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css?v=9dc5b544">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img class="nav-logo" src="../assets/logo.svg" alt="" width="32" height="32">
+      AI Trainer
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#catalogo">Catálogo</a>
+      <a href="../index.html#certificaciones">Certificaciones</a>
+      <a href="../ruta.html">Rutas</a>
+      <a href="../glosario.html">Glosario</a>
+      <a href="../cola.html">Cola</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1" data-ficha="sensitive-data-leakage">
+<section class="page-section" style="padding-top:32px">
+  <div class="container">
+    <header class="ficha-cab" id="ficha-cab"></header>
+
+    <article class="doc">
+      <h2 id="que-es">Qué es</h2>
+      <p>Hay <strong>fuga de datos sensibles</strong> cuando un sistema de IA expone información que no debía: datos
+        personales (PII: nombres, documentos de identidad, direcciones, datos de salud), secretos de la empresa o
+        credenciales. Es el segundo riesgo del <a href="owasp-llm-top-10.html">OWASP Top 10 para LLM</a> y uno de los que
+        más preocupa en el ámbito legal, porque entra de lleno en el RGPD.</p>
+
+      <h2 id="vias">Por dónde se escapan los datos</h2>
+      <ul>
+        <li><strong>Datos de entrenamiento:</strong> un modelo entrenado o ajustado con datos personales puede
+          memorizarlos y repetirlos en una respuesta.</li>
+        <li><strong>El contexto del RAG:</strong> si la base de conocimiento contiene documentos confidenciales y no se
+          filtra por permisos, el modelo los citará a quien pregunte.</li>
+        <li><strong>Los prompts:</strong> los usuarios pegan datos de clientes en un chat externo que puede guardarlos o
+          usarlos para entrenar.</li>
+        <li><strong>Las salidas y los registros:</strong> respuestas y trazas con datos personales que se guardan sin
+          protección.</li>
+        <li><strong>Ataques:</strong> una <a href="prompt-injection.html">inyección de prompts</a> puede convencer al
+          modelo de revelar lo que tiene en su contexto.</li>
+      </ul>
+
+      <h2 id="medidas">Medidas</h2>
+      <ul>
+        <li><strong>Minimizar:</strong> no metas en el entrenamiento ni en el RAG datos personales que no hagan falta.</li>
+        <li><strong>Anonimizar o enmascarar</strong> la PII antes de entrenar, indexar o registrar.</li>
+        <li><strong>Controlar el acceso</strong> a los datos y filtrar la recuperación por los permisos de cada usuario.</li>
+        <li><strong>Cifrar</strong> en reposo y en tránsito, y usar conexiones privadas.</li>
+        <li><strong>Filtrar las salidas:</strong> detectar y bloquear o enmascarar PII antes de responder.</li>
+        <li><strong>Formar a las personas</strong> y tener una política clara de qué se puede pegar en una herramienta de IA.</li>
+      </ul>
+
+      <h2 id="en-aws">Protección de datos en AWS</h2>
+      <ul>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/bedrock.html">Amazon Bedrock</a> no usa tus prompts ni tus respuestas para entrenar sus modelos y no los
+          comparte con los proveedores de los modelos; las copias de modelos que ajustas son privadas de tu cuenta.</li>
+        <li>Los <a href="guardrails.html">guardrails</a> de Bedrock tienen <strong>filtros de información sensible</strong>
+          que bloquean o enmascaran PII (y patrones propios con expresiones regulares) en la entrada y en la salida.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/macie.html">Amazon Macie</a> descubre datos sensibles guardados en S3 antes de usarlos para entrenar.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/comprehend.html">Amazon Comprehend</a> detecta y redacta PII en textos.</li>
+        <li><a href="https://arquitechthor.github.io/aws-trainer/servicios/kms.html">AWS KMS</a> cifra los datos; <a href="https://arquitechthor.github.io/aws-trainer/servicios/privatelink.html">AWS PrivateLink</a> permite llamar a Bedrock sin
+          salir a internet; <a href="https://arquitechthor.github.io/aws-trainer/servicios/iam.html">IAM</a> limita quién usa qué modelo; <a href="https://arquitechthor.github.io/aws-trainer/servicios/cloudtrail.html">AWS CloudTrail</a> registra
+          las llamadas para auditar.</li>
+      </ul>
+
+      <h2 id="errores">Errores frecuentes</h2>
+      <ul>
+        <li>Pensar que borrar un dato de la base de datos lo borra del modelo: si se usó para entrenar, puede seguir ahí.</li>
+        <li>Guardar los registros completos de las conversaciones sin enmascarar.</li>
+        <li>Indexar en el RAG una carpeta entera «por si acaso».</li>
+      </ul>
+
+      <section data-seccion-contiene>
+        <h2 id="contiene">Qué contiene</h2>
+        <div id="ficha-contiene"></div>
+      </section>
+
+      <h2 id="evaluacion">Evaluación</h2>
+      <p class="text-faint">Preguntas originales escritas para estas fichas; no son preguntas reales de ningún examen.</p>
+      <div class="quiz" data-quiz="sensitive-data-leakage"></div>
+
+      <section data-seccion-relacionados>
+        <h2 id="relacionados">Relacionados</h2>
+        <div id="ficha-relacionados"></div>
+      </section>
+
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2025 (OWASP GenAI Security Project)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html" target="_blank" rel="noopener">Data protection in Amazon Bedrock (AWS)</a> (consultada el 20/12/2026).</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html" target="_blank" rel="noopener">Remove PII with sensitive information filters (AWS, Amazon Bedrock Guardrails)</a> (consultada el 20/12/2026).</li>
+      </ul>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="../assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="../aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/ai-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. No está afiliado, patrocinado ni respaldado por los titulares de las tecnologías,
+      productos o certificaciones que trata, no es material oficial de ninguno de ellos y no
+      contiene preguntas reales de examen. Los nombres de tecnologías y productos son marcas de sus
+      respectivos titulares. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="../aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/" aria-current="true">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/gym-trainer/">Gym Trainer</a>
+      <a href="https://arquitechthor.github.io/personal-trainer/">Personal Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=34297645" defer></script>
+<script src="../assets/datos.js?v=2cf5a18d" defer></script>
+<script src="../assets/cuenta.js?v=34327efd" defer></script>
+<script src="../assets/arbol.js?v=9d82ce61" defer></script>
+<script src="../assets/siglas.js?v=334348b2" defer></script>
+<script src="../assets/preguntas.js?v=e8eed833" defer></script>
+<script src="../assets/quiz.js?v=eedb76f9" defer></script>
+<script src="../assets/lectura.js?v=92e5613b" defer></script>
+<script src="../assets/tema.js?v=93332c04" defer></script>
+<script src="../assets/ruta.js?v=e1874e34" defer></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+[
+ {
+  "id": "embeddings-001",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Qué es un embedding?",
+  "opciones": [
+   "Un resumen breve en texto plano de un documento muy largo.",
+   "Un vector de números que representa el significado de un dato.",
+   "Una clave de cifrado que protege el contenido de un documento.",
+   "Una etiqueta que indica la categoría temática de un texto."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Un embedding es una representación numérica (un vector) en la que contenidos con significado parecido quedan cerca. No es un resumen, ni un cifrado, ni una etiqueta.",
+  "fuentes": [
+   "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+  ]
+ },
+ {
+  "id": "embeddings-002",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Dos frases tienen embeddings con una similitud coseno muy cercana a 1. ¿Qué indica?",
+  "opciones": [
+   "Que tienen un significado muy parecido.",
+   "Que comparten exactamente las mismas palabras.",
+   "Que una es la traducción literal de la otra.",
+   "Que el modelo no ha sabido procesarlas."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Una similitud coseno próxima a 1 significa que los vectores apuntan casi en la misma dirección: los textos se parecen en significado, aunque usen palabras distintas.",
+  "fuentes": [
+   "https://developers.google.com/machine-learning/crash-course/embeddings"
+  ]
+ },
+ {
+  "id": "embeddings-003",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "En una aplicación RAG, ¿para qué se calcula el embedding de la pregunta del usuario?",
+  "opciones": [
+   "Para traducirla al idioma del modelo generativo.",
+   "Para comprimirla y gastar menos tokens de entrada.",
+   "Para ajustar los pesos del modelo con esa pregunta.",
+   "Para buscar los trozos de documento más parecidos."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La pregunta se convierte en vector con el mismo modelo que los documentos y se buscan los trozos más cercanos, que luego se añaden al prompt.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+  ]
+ },
+ {
+  "id": "embeddings-004",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Una tienda quiere que los clientes encuentren fotos de productos escribiendo una descripción. ¿Qué modelo de Amazon Bedrock encaja mejor?",
+  "opciones": [
+   "Un modelo de texto a imagen que genere fotos nuevas.",
+   "Titan Text Embeddings aplicado solo a los nombres.",
+   "Un modelo de lenguaje que resuma las descripciones.",
+   "Titan Multimodal Embeddings para texto e imágenes."
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los embeddings multimodales ponen texto e imágenes en el mismo espacio vectorial, así que una frase puede encontrar las imágenes más cercanas a su significado.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-multiemb-models.html"
+  ]
+ },
+ {
+  "id": "embeddings-005",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "Un equipo cambia de modelo de embeddings para mejorar la búsqueda. ¿Qué tiene que hacer con los vectores ya guardados?",
+  "opciones": [
+   "Nada: los vectores de cualquier modelo son compatibles.",
+   "Recalcularlos todos con el modelo nuevo.",
+   "Normalizarlos para que tengan la misma longitud.",
+   "Reducir su número de dimensiones a la mitad."
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada modelo crea su propio espacio vectorial; comparar vectores de modelos distintos no tiene sentido. Hay que volver a calcular los embeddings de todos los documentos.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+  ]
+ },
+ {
+  "id": "embeddings-006",
+  "tipo": "multiple",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Qué dos tareas se resuelven bien con embeddings? (Elige 2)",
+  "opciones": [
+   "Recomendar artículos parecidos a los que ha leído un usuario.",
+   "Generar el texto de un correo de respuesta.",
+   "Agrupar tickets de soporte que tratan del mismo problema.",
+   "Cifrar los datos personales de los clientes."
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "Recomendar y agrupar se basan en medir parecido entre vectores. Generar texto es trabajo de un modelo generativo, y un embedding no es un mecanismo de cifrado.",
+  "fuentes": [
+   "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+  ]
+ },
+ {
+  "id": "embeddings-007",
+  "tipo": "unica",
+  "nivel": 1,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Qué servicio de AWS automatiza trocear documentos, calcular sus embeddings y guardarlos para hacer RAG?",
+  "opciones": [
+   "Amazon Comprehend con entidades personalizadas.",
+   "Amazon Textract con consultas de formularios.",
+   "Knowledge Bases de Amazon Bedrock.",
+   "Amazon Translate con terminología propia."
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Las Knowledge Bases de Bedrock gestionan la ingesta (trocear, generar embeddings y guardarlos en un almacén vectorial) y la recuperación para RAG.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+  ]
+ },
+ {
+  "id": "embeddings-008",
+  "tipo": "unica",
+  "nivel": 2,
+  "certificaciones": [
+   "AIF-C01"
+  ],
+  "dominio": "Aplicaciones de los modelos fundacionales",
+  "enunciado": "¿Qué efecto suele tener aumentar el número de dimensiones de los embeddings?",
+  "opciones": [
+   "Capta más matices, pero ocupa más y busca más lento.",
+   "Elimina por completo las alucinaciones del modelo.",
+   "Hace los vectores compatibles con cualquier modelo.",
+   "Reduce el coste de almacenamiento a la mitad."
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Más dimensiones permiten representar más detalles, a cambio de más almacenamiento y más cálculo en cada búsqueda. Es un compromiso entre calidad y coste.",
+  "fuentes": [
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html"
+  ]
+ }
+]
