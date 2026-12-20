@@ -36,6 +36,15 @@ What differs here:
   with the previous/next ficha of the route in `?ruta=<id>` (default `ia-completa`). The validator requires every
   own topic once in `orden` and a route per certification: **a new topic must be placed in `orden`** after the
   ficha that prela it. Cert cards link "Ruta guiada"; nav has "Rutas".
+  A route can also interleave **AWS Trainer service guides** (`"aws": { "<ficha>": ["<service id>", …] }`, the
+  services go right after that ficha; first used 2026-12-20 for the 50 AIF-C01 services, so that route has 74 steps).
+  `ruta.js` builds them as steps with `externo` from `../aws-trainer/data/servicios.json` (same origin; without it
+  the route just has no services) and marks them "hecha" when the service is `finalizado` in AWS Trainer
+  (`apuntes-aws.progreso`, read-only via `ajenas`). Their links carry `?ruta=<id>`, and AWS Trainer's
+  `assets/ruta-ai.js` then adds a box with the previous/next step at the end of the guide (keep both orders in
+  sync). The validator checks each service exists and is published there, appears once, follows a ficha of the
+  route, and that a certification route lists every service of that certification: **when AWS Trainer adds a
+  service to AIF-C01, place it here** (needs `../aws-trainer` next to this repo; otherwise it only warns).
 - **Look: "núcleo de energía"** (2026-12-20): metallic steel + cyan light. The palette override is the last block
   of `styles.css` ("Tema núcleo de energía"), so the rest of the file stays a copy of Tech Trainer's. The home hero
   shows `assets/nucleo.js`: a reactor whose rings are the routes (outer = "Toda la IA", inner = one per

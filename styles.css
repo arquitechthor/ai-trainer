@@ -922,6 +922,10 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .ruta-actual { border-color: var(--cyan); box-shadow: 0 0 16px -6px rgba(34, 211, 238, 0.7); }
 .ruta-actual .ruta-estado { color: var(--cyan-strong); font-weight: 600; }
 @media (max-width: 560px) { .ruta-paso { grid-template-columns: 2em 1.4em 1fr; } .ruta-estado { grid-column: 3; } }
+/* Pasos de una ruta que son guías de servicios de AWS Trainer (ruta.js, "aws" en data/rutas.json). */
+.ruta-aws { border-left: 3px solid rgba(255, 153, 0, 0.7); }
+.chip-aws { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid rgba(255, 153, 0, 0.55); border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; color: #ffb547; background: rgba(255, 153, 0, 0.1); vertical-align: 1px; }
 
 /* ---------- Tema "núcleo de energía" (solo AI Trainer, 2026-12-20): acero pulido y luz cian.
    Sobrescribe la paleta copiada de Tech Trainer; el resto de styles.css sigue igual que allí. ---------- */

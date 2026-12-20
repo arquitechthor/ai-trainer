@@ -1,5 +1,5 @@
 {
-  "descripcion": "Orden temático de AI Trainer: cada ficha prela a la siguiente (la anterior de la lista es su requisito recomendado). Las rutas de certificación son este mismo orden filtrado por los temas de sus dominios (data/certificaciones.json).",
+  "descripcion": "Orden temático de AI Trainer: cada ficha prela a la siguiente (la anterior de la lista es su requisito recomendado). Las rutas de certificación son este mismo orden filtrado por los temas de sus dominios (data/certificaciones.json). Una ruta puede intercalar guías de servicios de AWS Trainer (\"aws\": tras qué ficha va cada servicio).",
   "orden": [
     "artificial-intelligence",
     "machine-learning",
@@ -66,7 +66,90 @@
     },
     {
       "id": "AIF-C01",
-      "cert": "AIF-C01"
+      "cert": "AIF-C01",
+      "descripcion": "Las fichas de IA del examen AIF-C01 en orden temático y, tras cada una, las guías de AWS Trainer de los servicios que la ponen en práctica.",
+      "aws": {
+        "machine-learning": [
+          "sagemaker-ai",
+          "s3",
+          "s3-glacier"
+        ],
+        "deep-learning": [
+          "rekognition",
+          "textract",
+          "transcribe",
+          "polly"
+        ],
+        "model-evaluation-metrics": [
+          "glue",
+          "glue-databrew",
+          "emr",
+          "data-exchange",
+          "redshift",
+          "lake-formation"
+        ],
+        "generative-ai": [
+          "bedrock",
+          "nova"
+        ],
+        "llms": [
+          "comprehend",
+          "translate",
+          "lex"
+        ],
+        "inference-vs-training": [
+          "ec2",
+          "lambda",
+          "ecs",
+          "eks",
+          "cloudfront"
+        ],
+        "model-selection": [
+          "personalize",
+          "quick"
+        ],
+        "vector-databases": [
+          "opensearch-service",
+          "aurora",
+          "rds",
+          "documentdb",
+          "neptune",
+          "elasticache",
+          "dynamodb"
+        ],
+        "responsible-ai": [
+          "well-architected-tool",
+          "trusted-advisor"
+        ],
+        "prompt-injection": [
+          "iam",
+          "vpc",
+          "inspector"
+        ],
+        "sensitive-data-leakage": [
+          "macie",
+          "kms",
+          "secrets-manager"
+        ],
+        "guardrails": [
+          "cloudwatch"
+        ],
+        "owasp-llm-top-10": [
+          "budgets",
+          "cost-explorer"
+        ],
+        "eu-ai-act": [
+          "artifact",
+          "config",
+          "cloudtrail"
+        ],
+        "ai-agents": [
+          "bedrock-agentcore",
+          "strands-agents",
+          "kiro",
+          "transform"
+        ]
+      }
     },
     {
       "id": "CCAO-F",

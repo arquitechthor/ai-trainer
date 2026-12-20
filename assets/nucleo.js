@@ -35,7 +35,7 @@
         const est = puede ? g.estados[i] : g.estados[i] === 'proximamente' ? 'proximamente' : 'pendiente';
         return `<path class="seg seg-${est}" d="${arco(radios[k], a0, a1)}" stroke-width="${grosor[k]}"><title>${e(D.nombreTexto(t))}</title></path>`;
       }).join('');
-      const titulo = `${ruta.nombre}${puede ? `: ${g.hechas} de ${g.total} fichas` : ''}`;
+      const titulo = `${ruta.nombre}${puede ? `: ${g.hechas} de ${g.total} ${ruta.conAws ? 'pasos' : 'fichas'}` : ''}`;
       return `<a class="anillo" href="${e(R.urlRuta(ruta.id))}" aria-label="${e(titulo)}"><title>${e(titulo)}</title>${segs}</a>`;
     });
     const todo = porId.get('ia-completa');

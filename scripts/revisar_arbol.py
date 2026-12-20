@@ -248,6 +248,7 @@ def revisar_rutas(por_id):
         ids.add(ruta.get('id'))
         if 'cert' in ruta and ruta['cert'] not in certs:
             error(f'rutas.json: la ruta {ruta["id"]} apunta a la certificación {ruta["cert"]}, que no existe')
+    revisar_rutas_aws(r, certs)
     for codigo, c in certs.items():
         if not any(x.get('cert') == codigo for x in r.get('rutas', [])):
             error(f'rutas.json: la certificación {codigo} no tiene ruta')
@@ -255,6 +256,40 @@ def revisar_rutas(por_id):
             for t in d['temas']:
                 if t not in vistos:
                     error(f'rutas.json: {t} ({codigo}) no está en el orden, su ruta no lo incluiría')
+
+
+def revisar_rutas_aws(r, certs):
+    """Servicios de AWS Trainer intercalados en una ruta ("aws": {ficha: [servicios]}): cada uno existe y
+    está publicado allí, va tras una ficha de la ruta y aparece una vez; en una ruta de certificación,
+    deben estar todos los servicios de esa certificación. Sin ../aws-trainer al lado, no se comprueba."""
+    fichero = RAIZ.parent / 'aws-trainer' / 'data' / 'servicios.json'
+    rutas_aws = [x for x in r.get('rutas', []) if x.get('aws')]
+    if not rutas_aws:
+        return
+    if not fichero.exists():
+        print('AVISO  rutas.json: no está ../aws-trainer, no se comprueban los servicios de las rutas')
+        return
+    svs = json.loads(fichero.read_text(encoding='utf-8'))
+    svs = {s['id']: s for s in (svs if isinstance(svs, list) else svs['servicios'])}
+    for ruta in rutas_aws:
+        cert = certs.get(ruta.get('cert'))
+        temas = {t for d in cert['dominios'] for t in d['temas']} if cert else set(r.get('orden', []))
+        vistos = set()
+        for ficha, ids in ruta['aws'].items():
+            if ficha not in temas:
+                error(f'rutas.json: la ruta {ruta["id"]} pone servicios tras {ficha}, que no está en la ruta')
+            for i in ids:
+                if i in vistos:
+                    error(f'rutas.json: el servicio {i} está dos veces en la ruta {ruta["id"]}')
+                vistos.add(i)
+                if i not in svs:
+                    error(f'rutas.json: el servicio {i} no existe en AWS Trainer')
+                elif svs[i].get('estado') != 'publicado':
+                    error(f'rutas.json: el servicio {i} aún no tiene guía en AWS Trainer')
+        if cert:
+            faltan = sorted(i for i, s in svs.items() if cert['codigo'] in s.get('certificaciones', []) and i not in vistos)
+            for i in faltan:
+                error(f'rutas.json: falta el servicio {i} ({cert["codigo"]}) en la ruta {ruta["id"]}')
 
 
 def revisar():
