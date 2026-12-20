@@ -36,6 +36,11 @@ What differs here:
   with the previous/next ficha of the route in `?ruta=<id>` (default `ia-completa`). The validator requires every
   own topic once in `orden` and a route per certification: **a new topic must be placed in `orden`** after the
   ficha that prela it. Cert cards link "Ruta guiada"; nav has "Rutas".
+- **Look: "núcleo de energía"** (2026-12-20): metallic steel + cyan light. The palette override is the last block
+  of `styles.css` ("Tema núcleo de energía"), so the rest of the file stays a copy of Tech Trainer's. The home hero
+  shows `assets/nucleo.js`: a reactor whose rings are the routes (outer = "Toda la IA", inner = one per
+  certification) and whose segments are the fichas in order, lit when done; below it, "La guía" proposes the next
+  ficha. Logo and PNG icons are the reactor (own drawing; no third-party characters or brands).
 - `data/nodos.json`: root `ai-trainer` (tipo `raiz`) → area `ai` → blocks/topics (same schema as Tech Trainer).
   Topics of Tech Trainer related to these (relacionados, or with an acceso into this tree, like `gdpr`) are loose
   nodes without `padre` and with `"sitio": "tech-trainer"`.

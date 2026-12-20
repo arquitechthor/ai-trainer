@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=f56db326">
+<link rel="stylesheet" href="styles.css?v=9dc5b544">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -35,21 +35,26 @@
 
 <main id="contenido" tabindex="-1">
 <header class="hero hero-compacto" id="top">
-  <div class="container">
+  <div class="container hero-nucleo">
+    <div>
     <span class="eyebrow">Proyecto personal · Educativo · Sin fines comerciales</span>
     <h1>Aprende <span class="gradient-text">inteligencia artificial</span>, tema a tema</h1>
     <p class="hero-desc">
       Fichas de estudio de IA en español, de los fundamentos del aprendizaje automático a los agentes, el
       <abbr title="Model Context Protocol">MCP</abbr> y la IA en producción, con preguntas de práctica originales
-      y una guía por certificación: la de AWS y las tres <em>Foundations</em> de Anthropic.
+      y una guía por certificación: la de AWS y las tres <em>Foundations</em> de Anthropic. El núcleo te guía ficha a
+      ficha, en orden: cada una prela a la siguiente.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#catalogo">Explorar temas →</a>
+      <a class="btn btn-primary" href="ruta.html">Seguir la ruta →</a>
+      <a class="btn btn-secondary" href="#catalogo">Explorar temas</a>
       <a class="btn btn-secondary" href="#certificaciones">Certificaciones</a>
       <a class="btn btn-secondary" href="evaluacion.html?id=ai">Evaluarme de todo</a>
     </div>
     <p class="text-faint hero-nota">Antes estos temas eran el área «IA» de <a href="../tech-trainer/">Tech Trainer</a>,
       que los sigue mostrando en su telaraña. Tu progreso es el mismo en las dos webs.</p>
+    </div>
+    <div class="nucleo" id="nucleo" aria-live="polite"></div>
   </div>
 </header>
 
@@ -156,5 +161,7 @@
 <script src="assets/cuenta.js?v=34327efd" defer></script>
 <script src="assets/arbol.js?v=9d82ce61" defer></script>
 <script src="assets/catalogo.js?v=d642e237" defer></script>
+<script src="assets/ruta.js?v=e1874e34" defer></script>
+<script src="assets/nucleo.js?v=bfd4212f" defer></script>
 </body>
 </html>
