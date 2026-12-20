@@ -1,0 +1,84 @@
+{
+  "descripcion": "Orden temático de AI Trainer: cada ficha prela a la siguiente (la anterior de la lista es su requisito recomendado). Las rutas de certificación son este mismo orden filtrado por los temas de sus dominios (data/certificaciones.json).",
+  "orden": [
+    "artificial-intelligence",
+    "machine-learning",
+    "deep-learning",
+    "model-evaluation-metrics",
+    "generative-ai",
+    "llms",
+    "tokens-context-window",
+    "inference-vs-training",
+    "sampling-parameters",
+    "hallucinations",
+    "model-selection",
+    "reasoning-models",
+    "prompt-engineering",
+    "system-prompt",
+    "few-shot-prompting",
+    "context-engineering",
+    "embeddings",
+    "vector-databases",
+    "pgvector",
+    "rag",
+    "chunking",
+    "semantic-hybrid-search",
+    "reranking",
+    "fine-tuning",
+    "responsible-ai",
+    "prompt-injection",
+    "sensitive-data-leakage",
+    "guardrails",
+    "owasp-llm-top-10",
+    "eu-ai-act",
+    "model-apis",
+    "structured-outputs",
+    "streaming",
+    "prompt-caching",
+    "rate-limits-retries-fallbacks",
+    "ai-agents",
+    "tool-calling",
+    "agent-loop",
+    "agent-memory",
+    "human-in-the-loop",
+    "multi-agent-orchestration",
+    "least-privilege-agents",
+    "mcp",
+    "mcp-java-sdk",
+    "spring-ai",
+    "langchain4j",
+    "evals",
+    "llm-tracing",
+    "llm-cost-latency",
+    "ai-coding-assistants",
+    "agentic-development",
+    "project-context-files",
+    "skills-subagents",
+    "spec-driven-development",
+    "ai-powered-testing",
+    "reviewing-ai-generated-code"
+  ],
+  "rutas": [
+    {
+      "id": "ia-completa",
+      "nombre": "Toda la IA",
+      "descripcion": "De los fundamentos a los agentes y el desarrollo asistido por IA, ficha a ficha."
+    },
+    {
+      "id": "AIF-C01",
+      "cert": "AIF-C01"
+    },
+    {
+      "id": "CCAO-F",
+      "cert": "CCAO-F"
+    },
+    {
+      "id": "CCDV-F",
+      "cert": "CCDV-F"
+    },
+    {
+      "id": "CCAR-F",
+      "cert": "CCAR-F"
+    }
+  ]
+}

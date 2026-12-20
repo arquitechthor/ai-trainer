@@ -86,7 +86,8 @@
     }).join('');
     const acciones = [
       `<a class="btn btn-secondary btn-sm" href="?cert=${encodeURIComponent(c.codigo)}#catalogo" data-cert="${esc(c.codigo)}">Ver temas</a>`,
-      `<a class="btn btn-primary btn-sm" href="practica.html?cert=${encodeURIComponent(c.codigo)}">Practicar</a>`,
+      `<a class="btn btn-primary btn-sm" href="ruta.html?r=${encodeURIComponent(c.codigo)}">Ruta guiada</a>`,
+      `<a class="btn btn-secondary btn-sm" href="practica.html?cert=${encodeURIComponent(c.codigo)}">Practicar</a>`,
     ];
     if (c.guia) acciones.push(`<a class="btn btn-secondary btn-sm" href="${esc(c.guia)}" target="_blank" rel="noopener">Guía oficial</a>`);
     if (c.enlaceExtra) acciones.push(`<a class="btn btn-secondary btn-sm" href="${esc(c.enlaceExtra.url)}">${esc(c.enlaceExtra.texto)}</a>`);

@@ -28,6 +28,14 @@ What differs here:
   spread by domain weight. AIF-C01 uses the questions tagged `AIF-C01` and their own `dominio`; the Anthropic ones
   (CCAO-F, CCDV-F, CCAR-F) use every question of the topics mapped to each domain. Answers count in each topic's
   progress.
+- **Guided routes** (`data/rutas.json` + `assets/ruta.js` + `ruta.html?r=<id>`, only in this site, 2026-12-20):
+  `orden` is the single thematic order of every own topic — each ficha *prela* (is the recommended prerequisite of)
+  the next one. Routes are that order whole ("Toda la IA", id `ia-completa`) or filtered by the topics of a
+  certification's domains (`"cert": "<code>"`). A ficha is "hecha" when read or its quiz is finished; unwritten
+  ones are "próximamente" and the guide skips them. Every ficha page loads `ruta.js`, which appends a "Guía" box
+  with the previous/next ficha of the route in `?ruta=<id>` (default `ia-completa`). The validator requires every
+  own topic once in `orden` and a route per certification: **a new topic must be placed in `orden`** after the
+  ficha that prela it. Cert cards link "Ruta guiada"; nav has "Rutas".
 - `data/nodos.json`: root `ai-trainer` (tipo `raiz`) → area `ai` → blocks/topics (same schema as Tech Trainer).
   Topics of Tech Trainer related to these (relacionados, or with an acceso into this tree, like `gdpr`) are loose
   nodes without `padre` and with `"sitio": "tech-trainer"`.

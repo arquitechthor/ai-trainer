@@ -222,6 +222,41 @@ def revisar_sitio(n, por_id, paginas, preguntas_por_tema, hermanas):
         error(f'{nid}: publicado pero {sitio} no tiene temas/{nid}.html')
 
 
+def revisar_rutas(por_id):
+    """Rutas guiadas (solo AI Trainer, data/rutas.json): el orden temático tiene cada tema propio una vez,
+    y cada tema de una certificación está en él (así su ruta lo incluye)."""
+    fichero = RAIZ / 'data' / 'rutas.json'
+    if not fichero.exists():
+        return
+    r = json.loads(fichero.read_text(encoding='utf-8'))
+    orden = r.get('orden', [])
+    propios = {i for i, n in por_id.items() if n.get('tipo') == 'tema' and not n.get('sitio')}
+    vistos = set()
+    for i in orden:
+        if i in vistos:
+            error(f'rutas.json: {i} está dos veces en el orden')
+        vistos.add(i)
+        if i not in propios:
+            error(f'rutas.json: {i} no es un tema de esta web')
+    for i in sorted(propios - vistos):
+        error(f'rutas.json: falta {i} en el orden (ponlo después de la ficha que lo prela)')
+    certs = {c['codigo']: c for c in json.loads((RAIZ / 'data' / 'certificaciones.json').read_text(encoding='utf-8'))['certificaciones']}
+    ids = set()
+    for ruta in r.get('rutas', []):
+        if ruta.get('id') in ids:
+            error(f'rutas.json: ruta {ruta.get("id")} repetida')
+        ids.add(ruta.get('id'))
+        if 'cert' in ruta and ruta['cert'] not in certs:
+            error(f'rutas.json: la ruta {ruta["id"]} apunta a la certificación {ruta["cert"]}, que no existe')
+    for codigo, c in certs.items():
+        if not any(x.get('cert') == codigo for x in r.get('rutas', [])):
+            error(f'rutas.json: la certificación {codigo} no tiene ruta')
+        for d in c['dominios']:
+            for t in d['temas']:
+                if t not in vistos:
+                    error(f'rutas.json: {t} ({codigo}) no está en el orden, su ruta no lo incluiría')
+
+
 def revisar():
     nodos = json.loads(NODOS.read_text(encoding='utf-8'))
     por_id = {}
@@ -417,6 +452,7 @@ def revisar():
         error(f'temas/{pagina}.html no corresponde a ningún nodo')
     for tema in sorted(set(preguntas_por_tema) - set(por_id)):
         error(f'data/preguntas/{tema}.json no corresponde a ningún nodo')
+    revisar_rutas(por_id)
 
     return nodos, preguntas_por_tema
 
