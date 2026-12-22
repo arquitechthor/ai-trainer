@@ -155,6 +155,15 @@ p { color: var(--text-muted); margin: 0 0 16px; }
 .nav-links .nav-submenu a { padding: 8px 10px; border-radius: 8px; }
 .nav-links .nav-submenu a:hover, .nav-links .nav-submenu a[aria-current] { background: var(--surface-2); }
 
+/* Menú largo: sin cortar palabras y más compacto entre 761 y 1040 px. */
+.nav-brand, .nav-links a, .nav-menu-btn { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .nav-inner { gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a, .nav-menu-btn { font-size: 13px; }
+}
+@media (min-width: 761px) and (max-width: 860px) { .nav-links { gap: 9px; } }
+
 @media (max-width: 760px) {
   .nav-submenu { position: static; min-width: 0; margin-top: 8px; padding: 0 0 0 12px; background: none; border: 0; border-left: 1px solid var(--border-strong); border-radius: 0; box-shadow: none; }
   .nav-links .nav-submenu a { padding: 6px 8px; }

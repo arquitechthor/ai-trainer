@@ -108,3 +108,6 @@ Same as Tech Trainer (`../tech-trainer/CLAUDE.md`, "Content rules"): Spanish, ba
 `frase` 60–90 characters, no copied documentation, **never real exam questions** (Anthropic and AWS exams are under
 NDA), options of similar length, `revisado` dates (every AI topic is `volatil`). Same nav and footer as the other
 sites (policy "Mismo menú y pie" in `../kopi-docs/politicas.md`).
+"Trainers" dropdown (`.nav-menu`, opened by `assets/nav.js`) just before "Arquitechthor" on every page, with
+links to the other six trainers in footer order; when a trainer is added or renamed, update it in all seven
+repos.
