@@ -1,0 +1,17 @@
+{
+  "id": "/ai-trainer/",
+  "name": "AI Trainer",
+  "short_name": "AI Trainer",
+  "description": "Fichas de estudio de inteligencia artificial en español",
+  "lang": "es",
+  "start_url": "/ai-trainer/",
+  "scope": "/ai-trainer/",
+  "display": "standalone",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
